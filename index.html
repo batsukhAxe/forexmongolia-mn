@@ -1643,7 +1643,18 @@
       ctx.restore();
     }
 
+    let heroVisible = true;
+    if ('IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver((entries) => {
+        heroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.01 });
+      heroObs.observe(ribbonCanvas);
+    }
+
     function renderRibbon(timeMs) {
+      requestAnimationFrame(renderRibbon);
+      if (!heroVisible || (typeof introRunning !== 'undefined' && introRunning)) return;
+
       const t = timeMs * 0.001;
       rCtx.clearRect(0, 0, rWidth, rHeight);
 
@@ -1679,40 +1690,37 @@
         rCtx.fill();
       });
 
-      // 3. Apply Macro-Lens Perspective Plane Transform (slight diagonal tilt like Pinterest ref!)
+      // 3. Apply Macro-Lens Perspective Plane Transform
       rCtx.save();
       rCtx.translate(rWidth * 0.5 + camShiftX, rHeight * 0.52 + camShiftY);
-      rCtx.transform(1, -0.09, 0.04, 1, 0, 0); // subtle cinematic macro screen perspective!
+      rCtx.transform(1, -0.09, 0.04, 1, 0, 0);
       rCtx.translate(-rWidth * 0.5, -rHeight * 0.52);
 
-      // Perspective Hairline Grid (subtle vertical & angled horizontal lines)
+      // Perspective Hairline Grid (batched single path for max speed)
       rCtx.strokeStyle = 'rgba(120, 165, 255, 0.09)';
       rCtx.lineWidth = 1;
+      rCtx.beginPath();
       for (let gx = 0; gx <= 12; gx++) {
         const x = (gx / 12) * rWidth;
-        rCtx.beginPath(); rCtx.moveTo(x, -80); rCtx.lineTo(x, rHeight + 80); rCtx.stroke();
+        rCtx.moveTo(x, -80); rCtx.lineTo(x, rHeight + 80);
       }
       for (let gy = 1; gy <= 5; gy++) {
         const y = (gy / 6) * rHeight;
-        rCtx.beginPath(); rCtx.moveTo(-60, y); rCtx.lineTo(rWidth + 60, y); rCtx.stroke();
+        rCtx.moveTo(-60, y); rCtx.lineTo(rWidth + 60, y);
       }
+      rCtx.stroke();
 
-      // Upper-Left Glowing Order-Book Telemetry Box (matching reference upper-left numbers!)
-      rCtx.save();
-      rCtx.strokeStyle = 'rgba(130, 175, 255, 0.16)';
+      // Upper-Left Order-Book Telemetry Box (zero shadowBlur!)
+      rCtx.strokeStyle = 'rgba(130, 175, 255, 0.18)';
       rCtx.lineWidth = 1;
       rCtx.strokeRect(rWidth * 0.06, rHeight * 0.07, 175, 118);
       rCtx.font = '700 11px "SF Mono", ui-monospace, monospace';
       orderRows.forEach((row, idx) => {
         const ry = rHeight * 0.12 + idx * 20;
         rCtx.fillStyle = row.col;
-        rCtx.shadowColor = row.col;
-        rCtx.shadowBlur = 8;
-        const tick = (Math.sin(t * 1.4 + idx) * 0.02).toFixed(2);
         rCtx.fillText(row.b, rWidth * 0.075, ry);
         rCtx.fillText(row.a, rWidth * 0.075 + 58, ry);
       });
-      rCtx.restore();
 
       // 4. Compute Candlesticks + Cyan MA Indicator Curves + Amber Breakout Line
       const padX = rWidth * 0.04;
@@ -1727,7 +1735,6 @@
         const u = i / (NUM_CANDLES - 1);
         const cx = padX + (i + 0.5) * stepX;
 
-        // Gentle live market breathing + interactive click pulse
         const breath = Math.sin(t * 1.35 + i * 0.38 + src.phase) * 0.018;
         let pulse = 0;
         if (pulseWave.active) {
@@ -1736,7 +1743,6 @@
         }
         const sh = breath + pulse;
 
-        // Perspective scale: slightly taller toward right/top for macro depth
         const depthScale = 0.85 + u * 0.55;
         const yH = rHeight * (1 - Math.min(0.97, src.high + sh));
         const yL = rHeight * (1 - Math.max(0.03, src.low + sh));
@@ -1745,7 +1751,6 @@
         const yTop = Math.min(yO, yC);
         const bH = Math.max(10, Math.abs(yC - yO));
 
-        // Shallow Depth-of-Field (Sharp in center focal band u ~ 0.30..0.62, soft bokeh on edges!)
         const distFocal = Math.max(0, Math.abs(u - 0.45) - 0.16);
         const dofBlur = Math.min(6.5, distFocal * 16.5);
 
@@ -1755,9 +1760,8 @@
         candleDrawList.push({ i, u, cx, yH, yL, yTop, bH, depthScale, dofBlur, isBull: src.isBull, hollow: src.hollow });
       }
 
-      // 5. Draw Glowing Cyan Moving-Average Curves (underneath candles, exact reference vibe!)
-      const drawGlowingCurve = (pts, strokeCol, glowCol, lw) => {
-        rCtx.save();
+      // 5. Fast 2-Pass Glowing Cyan Moving-Average Curves (zero shadowBlur!)
+      const drawFastGlowCurve = (pts, haloCol, coreCol, lw) => {
         rCtx.beginPath();
         rCtx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length - 1; i++) {
@@ -1765,93 +1769,89 @@
           const my = (pts[i].y + pts[i + 1].y) * 0.5;
           rCtx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
         }
-        rCtx.strokeStyle = strokeCol;
-        rCtx.lineWidth = lw;
-        rCtx.shadowColor = glowCol;
-        rCtx.shadowBlur = 12;
+        rCtx.strokeStyle = haloCol;
+        rCtx.lineWidth = lw + 5;
         rCtx.stroke();
-        rCtx.restore();
+        rCtx.strokeStyle = coreCol;
+        rCtx.lineWidth = lw;
+        rCtx.stroke();
       };
 
-      drawGlowingCurve(ma1Pts, 'rgba(56, 232, 255, 0.85)', '#38E8FF', 1.7);
-      drawGlowingCurve(ma2Pts, 'rgba(56, 232, 255, 0.42)', '#38E8FF', 1.3);
+      drawFastGlowCurve(ma1Pts, 'rgba(56, 232, 255, 0.22)', 'rgba(56, 232, 255, 0.9)', 1.7);
+      drawFastGlowCurve(ma2Pts, 'rgba(56, 232, 255, 0.12)', 'rgba(56, 232, 255, 0.46)', 1.2);
 
-      // 6. Draw Glowing Amber-Gold & Rose-Magenta Candlesticks with Real Tilt-Shift DOF Blur!
-      candleDrawList.forEach(c => {
+      // 6. Ultra-Fast Glowing Amber-Gold & Rose-Magenta Candlesticks with Simulated Tilt-Shift Bokeh (ZERO ctx.filter / shadowBlur!)
+      for (let idx = 0; idx < candleDrawList.length; idx++) {
+        const c = candleDrawList[idx];
         const w = Math.max(6, Math.min(18, stepX * 0.48 * c.depthScale));
-        const x0 = c.cx - w / 2;
+        const x0 = c.cx - w * 0.5;
+        const isSoft = c.dofBlur > 0.55;
+        const glowPad = isSoft ? 4 + c.dofBlur * 1.4 : 4;
+        const alphaBase = isSoft ? Math.max(0.32, 0.85 - c.dofBlur * 0.08) : 1;
+
+        const haloRgba = c.isBull ? 'rgba(255, 193, 59, 0.16)' : 'rgba(244, 63, 122, 0.18)';
+        const haloOuter = c.isBull ? 'rgba(255, 193, 59, 0.08)' : 'rgba(244, 63, 122, 0.09)';
         const colMain = c.isBull ? '#FFC13B' : '#F43F7A';
         const colCore = c.isBull ? '#FFF0A8' : '#FF85AE';
 
-        rCtx.save();
-        if (c.dofBlur > 0.35) {
-          rCtx.filter = `blur(${c.dofBlur.toFixed(1)}px)`;
-        }
+        // Soft luminous bloom halo (replaces expensive Gaussian blur & shadowBlur!)
+        rCtx.fillStyle = haloOuter;
+        rCtx.fillRect(x0 - glowPad * 1.7, c.yTop - glowPad * 1.5, w + glowPad * 3.4, c.bH + glowPad * 3);
+        rCtx.fillStyle = haloRgba;
+        rCtx.fillRect(x0 - glowPad * 0.75, c.yTop - glowPad * 0.65, w + glowPad * 1.5, c.bH + glowPad * 1.3);
 
         // Tall needle-thin glowing wick
+        rCtx.globalAlpha = alphaBase;
         rCtx.strokeStyle = colMain;
-        rCtx.lineWidth = Math.max(1.1, 1.3 * c.depthScale);
-        rCtx.shadowColor = colMain;
-        rCtx.shadowBlur = 10;
+        rCtx.lineWidth = isSoft ? Math.max(1.8, 1.4 + c.dofBlur * 0.35) : Math.max(1.1, 1.3 * c.depthScale);
         rCtx.beginPath();
         rCtx.moveTo(c.cx, c.yH);
         rCtx.lineTo(c.cx, c.yL);
         rCtx.stroke();
 
-        // Candle body: mix of crisp HOLLOW glowing outline and SOLID luminous fill (exact Pinterest ref!)
+        // Candle body (hollow outline vs solid luminous fill)
         if (c.hollow) {
           rCtx.fillStyle = 'rgba(10, 12, 28, 0.72)';
           rCtx.fillRect(x0, c.yTop, w, c.bH);
           rCtx.strokeStyle = colCore;
-          rCtx.lineWidth = 1.6;
-          rCtx.shadowColor = colMain;
-          rCtx.shadowBlur = 14;
+          rCtx.lineWidth = isSoft ? 2.2 : 1.6;
           rCtx.strokeRect(x0, c.yTop, w, c.bH);
         } else {
-          const grad = rCtx.createLinearGradient(x0, c.yTop, x0, c.yTop + c.bH);
-          grad.addColorStop(0, colCore);
-          grad.addColorStop(0.5, colMain);
-          grad.addColorStop(1, c.isBull ? '#E88B14' : '#B81D56');
-          rCtx.fillStyle = grad;
-          rCtx.shadowColor = colMain;
-          rCtx.shadowBlur = 16;
+          rCtx.fillStyle = colMain;
           rCtx.fillRect(x0, c.yTop, w, c.bH);
+          rCtx.fillStyle = colCore;
+          rCtx.fillRect(x0 + 1, c.yTop + 1, Math.max(2, w - 2), Math.max(3, c.bH * 0.32));
         }
+        rCtx.globalAlpha = 1;
 
-        // Occasional tiny star flare on sharp focal-plane peaks
-        if (c.dofBlur < 0.5 && (c.i === 16 || c.i === 23)) {
+        if (!isSoft && (c.i === 16 || c.i === 23)) {
           drawStarFlare(rCtx, c.cx, c.yH - 4, 6 + Math.sin(t * 4 + c.i) * 2, '#9BEFFF');
         }
-        rCtx.restore();
-      });
+      }
 
-      // 7. Signature Bright Amber Breakout Trend Line shooting skyward from center focal peak!
+      // 7. Signature Bright Amber Breakout Trend Line (fast 2-pass glow!)
       const pStart = candleDrawList[18];
       const pDip   = candleDrawList[22];
       if (pStart && pDip) {
-        rCtx.save();
         rCtx.beginPath();
         rCtx.moveTo(pStart.cx, pStart.yTop);
         rCtx.lineTo(pStart.cx + stepX * 1.4, pStart.yTop - 32);
         rCtx.lineTo(pDip.cx, pDip.yTop + 26);
         rCtx.lineTo(pDip.cx + stepX * 9.5, -50);
+        rCtx.strokeStyle = 'rgba(255, 159, 28, 0.28)';
+        rCtx.lineWidth = 7;
+        rCtx.stroke();
         rCtx.strokeStyle = '#FFD166';
         rCtx.lineWidth = 2.2;
-        rCtx.shadowColor = '#FF9F1C';
-        rCtx.shadowBlur = 18;
         rCtx.stroke();
 
-        // Traveling luminous breakout pulse along the skyward line
         const spT = (t * 0.45) % 1;
         const bx = pDip.cx + (stepX * 9.5) * spT;
         const by = (pDip.yTop + 26) + (-50 - (pDip.yTop + 26)) * spT;
         drawStarFlare(rCtx, bx, by, 7, '#FFE9A3');
-        rCtx.restore();
       }
 
-      rCtx.restore(); // end macro perspective plane
-
-      requestAnimationFrame(renderRibbon);
+      rCtx.restore();
     }
 
     // Subtle live market pulse in footer/hero strip
@@ -2524,20 +2524,19 @@
         }
       }
 
-      // Render glowing sparks & electric arcs
+      // Render glowing sparks & electric arcs (fast 2-pass, zero shadowBlur!)
       introArcs = introArcs.filter(a => a.life > 0.04);
       introArcs.forEach(a => {
         a.life *= 0.84;
-        iCtx.save();
-        iCtx.globalAlpha = a.life;
-        iCtx.strokeStyle = a.col;
-        iCtx.lineWidth = 2.5 * a.life;
-        iCtx.shadowColor = a.col;
-        iCtx.shadowBlur = 14;
         iCtx.beginPath();
         a.pts.forEach((pt, idx) => idx === 0 ? iCtx.moveTo(pt.x, pt.y) : iCtx.lineTo(pt.x, pt.y));
+        iCtx.globalAlpha = a.life * 0.32;
+        iCtx.strokeStyle = a.col;
+        iCtx.lineWidth = 7 * a.life;
         iCtx.stroke();
-        iCtx.restore();
+        iCtx.globalAlpha = a.life;
+        iCtx.lineWidth = 2.2 * a.life;
+        iCtx.stroke();
       });
 
       introSparks = introSparks.filter(sp => sp.life > 0.03);
@@ -2545,14 +2544,14 @@
         sp.x += sp.vx; sp.y += sp.vy;
         sp.vy += 0.14; sp.vx *= 0.97;
         sp.life -= sp.decay;
-        iCtx.save();
-        iCtx.globalAlpha = sp.life;
+        const sr = sp.r * sp.life;
         iCtx.fillStyle = sp.col;
-        iCtx.shadowColor = sp.col;
-        iCtx.shadowBlur = 12;
-        iCtx.beginPath(); iCtx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2); iCtx.fill();
-        iCtx.restore();
+        iCtx.globalAlpha = sp.life * 0.28;
+        iCtx.beginPath(); iCtx.arc(sp.x, sp.y, sr * 2.4, 0, Math.PI * 2); iCtx.fill();
+        iCtx.globalAlpha = sp.life;
+        iCtx.beginPath(); iCtx.arc(sp.x, sp.y, sr, 0, Math.PI * 2); iCtx.fill();
       });
+      iCtx.globalAlpha = 1;
 
       // Apply transforms + Luminous Macro Glow to Bear & Bull
       if (clashArena) clashArena.style.perspective = '1400px';
@@ -2560,8 +2559,9 @@
       introBull.style.opacity = op;
       introBear.style.transform = `translate3d(${(-tx).toFixed(1)}px, 0, 0) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       introBull.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) rotateY(${(-rotY).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      introBear.style.filter = `brightness(1.85) contrast(1.2) blur(${blurPx.toFixed(1)}px) drop-shadow(0 0 22px rgba(244, 63, 122, 0.85))`;
-      introBull.style.filter = `brightness(1.30) contrast(1.15) blur(${blurPx.toFixed(1)}px) drop-shadow(0 0 24px rgba(56, 232, 255, 0.88))`;
+      const bStr = blurPx > 0.25 ? ` blur(${blurPx.toFixed(1)}px)` : '';
+      introBear.style.filter = `brightness(1.85) contrast(1.2)${bStr} drop-shadow(0 0 18px rgba(244, 63, 122, 0.8))`;
+      introBull.style.filter = `brightness(1.30) contrast(1.15)${bStr} drop-shadow(0 0 18px rgba(56, 232, 255, 0.82))`;
       introStageBox.style.transform = `translate3d(${shakeX.toFixed(1)}px, ${shakeY.toFixed(1)}px, 0)`;
 
       // Clean Hero Hold then seamless shutter reveal into the matching Hero!
