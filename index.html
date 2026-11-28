@@ -398,6 +398,111 @@
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0 #0B0C10;
     }
+
+    /* Marvel Studios Flipbook Intro Stage + Physical Archive Folder (Хавтас) */
+    .marvel-flip-stage {
+      position: relative;
+      background: #8B0D12;
+      border: 3px solid #0B0C10;
+      box-shadow: 8px 8px 0 #0B0C10;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+    .marvel-flip-bg {
+      position: absolute;
+      inset: -6%;
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.22) saturate(1.15);
+      transition: transform 0.08s linear;
+    }
+    .marvel-flip-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(236, 29, 36, 0.78) 0%, rgba(150, 10, 18, 0.86) 100%);
+      mix-blend-mode: multiply;
+    }
+    .marvel-flip-page {
+      position: absolute;
+      inset: 0;
+      transform-origin: center top;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes marvelPageTurn {
+      0%   { opacity: 0.95; transform: rotateX(0deg) scale(1.06); }
+      100% { opacity: 0;    transform: rotateX(-86deg) scale(1.14); }
+    }
+    .marvel-flip-page.is-flipping {
+      animation: marvelPageTurn 0.14s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+    .marvel-logo-lockup {
+      position: relative;
+      z-index: 10;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+    .marvel-logo-lockup.is-zoomed {
+      transform: scale(2.35);
+      opacity: 0;
+    }
+    .marvel-logo-lockup.is-settled {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .marvel-text-mask {
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+    }
+    /* Physical Archive Folder (Хавтас) Shell */
+    .archive-folder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px;
+      padding-left: 14px;
+      margin-bottom: -2px;
+      position: relative;
+      z-index: 12;
+    }
+    .folder-tab-btn {
+      border: 2.5px solid #0B0C10;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 9px 18px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .folder-tab-btn:hover {
+      transform: translateY(-2px);
+    }
+    .archive-folder-body {
+      position: relative;
+      background: #1C1E26;
+      border: 3px solid #0B0C10;
+      border-radius: 0 18px 18px 18px;
+      box-shadow: 10px 10px 0 #0B0C10, inset 0 1px 0 rgba(255,255,255,0.08);
+      padding: 24px;
+    }
+    .archive-folder-pocket {
+      position: relative;
+      border-top: 3px solid #EC1D24;
+      background: linear-gradient(180deg, rgba(236, 29, 36, 0.08) 0%, rgba(11, 12, 16, 0.35) 100%);
+      border-radius: 12px;
+      padding: 18px;
+    }
   </style>
 </head>
 <body class="min-h-screen selection:bg-[#9B4A97] selection:text-white">
@@ -838,40 +943,87 @@
     </div>
   </section>
 
-  <!-- ==================== SECTION 4B: YOUTUBE VIDEO ARCHIVE (MARVEL EDITION) ==================== -->
+  <!-- ==================== SECTION 4B: YOUTUBE VIDEO ARCHIVE (MARVEL STUDIOS FLIPBOOK + FOLDER) ==================== -->
   <section id="archive" class="marvel-section border-t-4 border-[#EC1D24] py-16 sm:py-24 text-white relative overflow-hidden">
     <div class="max-w-[1400px] mx-auto px-5 sm:px-8 relative z-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <div class="inline-flex items-center gap-2.5 mb-3">
             <span class="marvel-masthead px-2.5 py-0.5 font-extrabold text-xs sm:text-sm uppercase tracking-tighter">FOREXMONGOLIA</span>
-            <span class="px-2 py-0.5 bg-[#FFD21F] text-[#0B0C10] border-2 border-[#0B0C10] text-[10px] font-mono-tech font-black uppercase tracking-wider">ISSUE ARCHIVE • 96+ EPISODES</span>
+            <span class="px-2 py-0.5 bg-[#FFD21F] text-[#0B0C10] border-2 border-[#0B0C10] text-[10px] font-mono-tech font-black uppercase tracking-wider">STUDIO ARCHIVE • 96+ EPISODES</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black tracking-[-0.03em] uppercase text-white leading-[0.98]" style="text-shadow: 3px 3px 0 #EC1D24;">
             КЛУБИЙН ВИДЕО АРХИВ &amp; ХИЧЭЭЛҮҮД.
           </h2>
           <p class="mt-3 text-sm text-white/75 max-w-2xl leading-relaxed">
-            <strong class="text-[#FFD21F]">ForexMongolia Club since 2006</strong> албан ёсны YouTube сувгийн 96+ видео сангаас шилмэл дугаарууд — <em>Mastering the Markets</em> шууд дамжуулалт, арилжааны сэтгэл зүй болон AvaTrade заавар бичлэгүүд.
+            <strong class="text-[#FFD21F]">ForexMongolia Club since 2006</strong> албан ёсны YouTube сувгийн шилмэл бичлэгүүд — Marvel Studios flipbook эхлэлтэй, сэдэвчилсэн хавтсанд ангилагдсан видео сан.
           </p>
         </div>
 
-        <a href="https://www.youtube.com/@ForexMongoliaClub/videos" target="_blank" rel="noopener noreferrer" class="marvel-btn shrink-0 inline-flex items-center gap-2.5 px-5 py-3 bg-[#EC1D24] hover:bg-[#FF2E36] text-white text-xs font-black uppercase tracking-[0.09em] self-start lg:self-auto">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          <span>БҮХ 96+ ВИДЕО ҮЗЭХ</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+          <button onclick="playMarvelFlipbook()" class="marvel-btn inline-flex items-center gap-2 px-4 py-3 bg-[#FFD21F] hover:bg-white text-[#0B0C10] text-xs font-black uppercase tracking-[0.08em]">
+            <span>▶</span>
+            <span>FLIPBOOK ДАХИН ТОГЛУУЛАХ</span>
+          </button>
+          <a href="https://www.youtube.com/@ForexMongoliaClub/videos" target="_blank" rel="noopener noreferrer" class="marvel-btn shrink-0 inline-flex items-center gap-2.5 px-5 py-3 bg-[#EC1D24] hover:bg-[#FF2E36] text-white text-xs font-black uppercase tracking-[0.09em]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span>БҮХ 96+ ВИДЕО ҮЗЭХ</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Marvel Comic Issue Filter Tabs -->
-      <div id="archiveFilters" class="flex flex-wrap items-center gap-2.5 mb-8">
-        <button onclick="filterArchive('all')" data-cat="all" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#EC1D24] text-white">БҮГД (12)</button>
-        <button onclick="filterArchive('mastering')" data-cat="mastering" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">MASTERING THE MARKETS (2025)</button>
-        <button onclick="filterArchive('avatrade')" data-cat="avatrade" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">AVATRADE ЗААВАР (2020–2021)</button>
-        <button onclick="filterArchive('mindset')" data-cat="mindset" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">СЭТГЭЛ ЗҮЙ &amp; ШИНЖИЛГЭЭ (2023)</button>
+      <!-- MARVEL STUDIOS FLIPBOOK OPENING STAGE (Rapid Video Pages -> FOREXMONGOLIA.MN Reveal) -->
+      <div id="marvelFlipStage" class="marvel-flip-stage rounded-2xl mb-10 flex items-center justify-center text-center px-4" style="height: clamp(210px, 28vw, 310px);">
+        <div id="marvelFlipBg" class="marvel-flip-bg"></div>
+        <div class="marvel-flip-wash"></div>
+        <div id="marvelFlipPage" class="marvel-flip-page"></div>
+        <div class="marvel-halftone-overlay absolute inset-0 opacity-35 pointer-events-none"></div>
+
+        <!-- Top Film Reel Counter -->
+        <div class="absolute top-3 left-4 right-4 z-20 flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-white/85">
+          <span id="marvelFlipCounter" class="px-2 py-0.5 bg-black/50 border border-white/25 font-bold">PAGE 01 / 12 • FLIPBOOK</span>
+          <span class="px-2 py-0.5 bg-[#EC1D24] border border-black font-black">@FOREXMONGOLIACLUB</span>
+        </div>
+
+        <!-- Giant Marvel Studios Zoom-Out Title Lockup -->
+        <div id="marvelLogoLockup" class="marvel-logo-lockup is-settled px-4 py-3">
+          <div class="inline-block bg-[#EC1D24] border-[3px] border-white px-4 sm:px-7 py-2 sm:py-3 shadow-[0_14px_40px_rgba(0,0,0,0.65)]">
+            <div id="marvelMaskText" class="marvel-text-mask text-2xl sm:text-5xl lg:text-6xl leading-none">
+              FOREXMONGOLIA.MN
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-center gap-3 text-[10px] sm:text-xs font-mono-tech font-bold uppercase tracking-[0.28em] text-white drop-shadow">
+            <span>EST. 2006</span>
+            <span class="text-[#FFD21F]">•</span>
+            <span>VIDEO ARCHIVE STUDIOS</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Marvel Comic Issue Cards Grid -->
-      <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated by JS as Marvel Comic Issue Covers -->
+      <!-- PHYSICAL ARCHIVE FOLDER (ХАВТАС) WITH TOP TABS -->
+      <div id="archiveFilters" class="archive-folder-tabs">
+        <button onclick="filterArchive('all')" data-cat="all" class="arch-tab folder-tab-btn bg-[#EC1D24] text-white">📁 БҮГД (12)</button>
+        <button onclick="filterArchive('mastering')" data-cat="mastering" class="arch-tab folder-tab-btn bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">📁 MASTERING THE MARKETS (2025)</button>
+        <button onclick="filterArchive('avatrade')" data-cat="avatrade" class="arch-tab folder-tab-btn bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">📁 AVATRADE ЗААВАР (2020–2021)</button>
+        <button onclick="filterArchive('mindset')" data-cat="mindset" class="arch-tab folder-tab-btn bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">📁 СЭТГЭЛ ЗҮЙ &amp; ШИНЖИЛГЭЭ (2023)</button>
+      </div>
+
+      <!-- Open Archive Folder Binder Body -->
+      <div class="archive-folder-body">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10 text-[11px] font-mono-tech uppercase tracking-wider">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#EC1D24]"></span>
+            <span id="folderActiveLabel" class="font-bold text-[#FFD21F]">ХАВТАС: БҮХ ВИДЕО АРХИВ (12 ДУГААР)</span>
+          </div>
+          <span class="text-white/45">CASE FILE • FM-2006-2026</span>
+        </div>
+
+        <div class="archive-folder-pocket">
+          <!-- Marvel Comic Issue Video Cards inside the Folder -->
+          <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1830,16 +1982,96 @@
 
     let activeArchiveCat = 'all';
 
+    const folderLabels = {
+      all: 'ХАВТАС: БҮХ ВИДЕО АРХИВ (12 ДУГААР)',
+      mastering: 'ХАВТАС: MASTERING THE MARKETS (2025)',
+      avatrade: 'ХАВТАС: AVATRADE ЗААВАР (2020–2021)',
+      mindset: 'ХАВТАС: СЭТГЭЛ ЗҮЙ & ШИНЖИЛГЭЭ (2023)'
+    };
+
     function filterArchive(cat) {
       activeArchiveCat = cat;
       document.querySelectorAll('.arch-tab').forEach(btn => {
         const isAct = btn.getAttribute('data-cat') === cat;
         btn.className = isAct
-          ? 'arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#EC1D24] text-white'
-          : 'arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]';
+          ? 'arch-tab folder-tab-btn bg-[#EC1D24] text-white'
+          : 'arch-tab folder-tab-btn bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]';
       });
+      const lbl = document.getElementById('folderActiveLabel');
+      if (lbl) lbl.textContent = folderLabels[cat] || folderLabels.all;
       renderArchive();
     }
+
+    // Marvel Studios Flipbook Opening Animation (Rapid 3D Video Page Turns -> FOREXMONGOLIA.MN Reveal)
+    let marvelFlipTimer = null;
+    let marvelPlayedOnce = false;
+    function playMarvelFlipbook() {
+      const bg = document.getElementById('marvelFlipBg');
+      const page = document.getElementById('marvelFlipPage');
+      const lockup = document.getElementById('marvelLogoLockup');
+      const maskTxt = document.getElementById('marvelMaskText');
+      const counter = document.getElementById('marvelFlipCounter');
+      if (!bg || !page || !lockup || !maskTxt) return;
+
+      if (marvelFlipTimer) clearInterval(marvelFlipTimer);
+      const thumbs = youtubeArchive.map(v => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`);
+      let step = 0;
+      const totalFlips = 20;
+
+      lockup.classList.remove('is-settled');
+      lockup.classList.add('is-zoomed');
+
+      const applyFrame = (idx) => {
+        const url = thumbs[idx % thumbs.length];
+        bg.style.backgroundImage = `url('${url}')`;
+        bg.style.transform = `scale(${(1.06 + (idx % 3) * 0.03).toFixed(2)})`;
+        maskTxt.style.backgroundImage = `url('${url}')`;
+        page.style.backgroundImage = `url('${thumbs[(idx + 1) % thumbs.length]}')`;
+        page.classList.remove('is-flipping');
+        void page.offsetWidth;
+        page.classList.add('is-flipping');
+        if (counter) {
+          const pNum = String((idx % thumbs.length) + 1).padStart(2, '0');
+          counter.textContent = `PAGE ${pNum} / ${thumbs.length} • FLIPBOOK`;
+        }
+      };
+
+      applyFrame(0);
+      marvelFlipTimer = setInterval(() => {
+        step++;
+        applyFrame(step);
+
+        if (step === 12) {
+          lockup.classList.remove('is-zoomed');
+          lockup.classList.add('is-settled');
+        }
+        if (step >= totalFlips) {
+          clearInterval(marvelFlipTimer);
+          marvelFlipTimer = null;
+          if (counter) counter.textContent = 'FOREXMONGOLIA.MN • ARCHIVE READY';
+        }
+      }, 115);
+    }
+
+    (function initMarvelFlipObserver() {
+      const st = document.getElementById('marvelFlipStage');
+      const bg = document.getElementById('marvelFlipBg');
+      const maskTxt = document.getElementById('marvelMaskText');
+      if (bg && maskTxt && youtubeArchive.length) {
+        const firstUrl = `https://i.ytimg.com/vi/${youtubeArchive[0].id}/hqdefault.jpg`;
+        bg.style.backgroundImage = `url('${firstUrl}')`;
+        maskTxt.style.backgroundImage = `url('${firstUrl}')`;
+      }
+      if (st && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting && !marvelPlayedOnce) {
+            marvelPlayedOnce = true;
+            playMarvelFlipbook();
+          }
+        }, { threshold: 0.35 });
+        obs.observe(st);
+      }
+    })();
 
     function renderArchive() {
       const grid = document.getElementById('archiveGrid');
