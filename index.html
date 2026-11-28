@@ -358,6 +358,46 @@
       width: 0%;
       background: linear-gradient(90deg, #7A1315, #9B4A97, #0084D1);
     }
+
+    /* 7. MARVEL COMICS EDITION ARCHIVE STYLES */
+    .marvel-section {
+      background-color: #14151A;
+      background-image:
+        radial-gradient(rgba(236, 29, 36, 0.16) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+    .marvel-masthead {
+      background: #EC1D24;
+      color: #FFFFFF;
+      letter-spacing: -0.04em;
+      box-shadow: 4px 4px 0 #000000;
+      border: 2px solid #000000;
+    }
+    .marvel-card {
+      background: #FAF7EE;
+      border: 2.5px solid #0B0C10;
+      box-shadow: 6px 6px 0 #0B0C10;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .marvel-card:hover {
+      transform: translate(-3px, -5px);
+      box-shadow: 9px 9px 0 #EC1D24;
+    }
+    .marvel-halftone-overlay {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.32) 1.1px, transparent 1.1px);
+      background-size: 6px 6px;
+    }
+    .marvel-btn {
+      border: 2px solid #0B0C10;
+      box-shadow: 4px 4px 0 #0B0C10;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .marvel-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #0B0C10;
+    }
   </style>
 </head>
 <body class="min-h-screen selection:bg-[#9B4A97] selection:text-white">
@@ -798,39 +838,40 @@
     </div>
   </section>
 
-  <!-- ==================== SECTION 4B: YOUTUBE VIDEO ARCHIVE (@ForexMongoliaClub) ==================== -->
-  <section id="archive" class="bg-[#E8E8EA] border-t border-black/[0.08] py-16 sm:py-24">
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+  <!-- ==================== SECTION 4B: YOUTUBE VIDEO ARCHIVE (MARVEL EDITION) ==================== -->
+  <section id="archive" class="marvel-section border-t-4 border-[#EC1D24] py-16 sm:py-24 text-white relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 relative z-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <div class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#9B4A97] font-semibold mb-2">
-            04 / YOUTUBE АРХИВ • @FOREXMONGOLIACLUB
+          <div class="inline-flex items-center gap-2.5 mb-3">
+            <span class="marvel-masthead px-2.5 py-0.5 font-extrabold text-xs sm:text-sm uppercase tracking-tighter">FOREXMONGOLIA</span>
+            <span class="px-2 py-0.5 bg-[#FFD21F] text-[#0B0C10] border-2 border-[#0B0C10] text-[10px] font-mono-tech font-black uppercase tracking-wider">ISSUE ARCHIVE • 96+ EPISODES</span>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111216] leading-tight">
+          <h2 class="text-3xl sm:text-5xl font-black tracking-[-0.03em] uppercase text-white leading-[0.98]" style="text-shadow: 3px 3px 0 #EC1D24;">
             КЛУБИЙН ВИДЕО АРХИВ &amp; ХИЧЭЭЛҮҮД.
           </h2>
-          <p class="mt-2.5 text-sm text-[#111216]/70 max-w-2xl leading-relaxed">
-            <strong>ForexMongolia Club since 2006</strong> албан ёсны YouTube сувгийн 96+ видео сангаас шилмэл цувралууд, <em>Mastering the Markets</em> шууд дамжуулалт, арилжааны сэтгэл зүй болон AvaTrade заавар бичлэгүүд.
+          <p class="mt-3 text-sm text-white/75 max-w-2xl leading-relaxed">
+            <strong class="text-[#FFD21F]">ForexMongolia Club since 2006</strong> албан ёсны YouTube сувгийн 96+ видео сангаас шилмэл дугаарууд — <em>Mastering the Markets</em> шууд дамжуулалт, арилжааны сэтгэл зүй болон AvaTrade заавар бичлэгүүд.
           </p>
         </div>
 
-        <a href="https://www.youtube.com/@ForexMongoliaClub/videos" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#111216] text-white hover:bg-[#9B4A97] transition-colors text-[11px] font-bold uppercase tracking-[0.09em] self-start lg:self-auto">
+        <a href="https://www.youtube.com/@ForexMongoliaClub/videos" target="_blank" rel="noopener noreferrer" class="marvel-btn shrink-0 inline-flex items-center gap-2.5 px-5 py-3 bg-[#EC1D24] hover:bg-[#FF2E36] text-white text-xs font-black uppercase tracking-[0.09em] self-start lg:self-auto">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
           <span>БҮХ 96+ ВИДЕО ҮЗЭХ</span>
         </a>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div id="archiveFilters" class="flex flex-wrap items-center gap-2 mb-7">
-        <button onclick="filterArchive('all')" data-cat="all" class="arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-[#111216] text-white transition-all">БҮГД (12)</button>
-        <button onclick="filterArchive('mastering')" data-cat="mastering" class="arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-white/70 text-[#111216]/75 hover:text-[#111216] border border-black/10 transition-all">MASTERING THE MARKETS (2025)</button>
-        <button onclick="filterArchive('avatrade')" data-cat="avatrade" class="arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-white/70 text-[#111216]/75 hover:text-[#111216] border border-black/10 transition-all">AVATRADE ЗААВАР (2020–2021)</button>
-        <button onclick="filterArchive('mindset')" data-cat="mindset" class="arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-white/70 text-[#111216]/75 hover:text-[#111216] border border-black/10 transition-all">СЭТГЭЛ ЗҮЙ &amp; ШИНЖИЛГЭЭ (2023)</button>
+      <!-- Marvel Comic Issue Filter Tabs -->
+      <div id="archiveFilters" class="flex flex-wrap items-center gap-2.5 mb-8">
+        <button onclick="filterArchive('all')" data-cat="all" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#EC1D24] text-white">БҮГД (12)</button>
+        <button onclick="filterArchive('mastering')" data-cat="mastering" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">MASTERING THE MARKETS (2025)</button>
+        <button onclick="filterArchive('avatrade')" data-cat="avatrade" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">AVATRADE ЗААВАР (2020–2021)</button>
+        <button onclick="filterArchive('mindset')" data-cat="mindset" class="arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]">СЭТГЭЛ ЗҮЙ &amp; ШИНЖИЛГЭЭ (2023)</button>
       </div>
 
-      <!-- Video Archive Cards Grid -->
-      <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated by JS with real @ForexMongoliaClub videos -->
+      <!-- Marvel Comic Issue Cards Grid -->
+      <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS as Marvel Comic Issue Covers -->
       </div>
     </div>
   </section>
@@ -1794,8 +1835,8 @@
       document.querySelectorAll('.arch-tab').forEach(btn => {
         const isAct = btn.getAttribute('data-cat') === cat;
         btn.className = isAct
-          ? 'arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-[#111216] text-white transition-all'
-          : 'arch-tab px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-white/70 text-[#111216]/75 hover:text-[#111216] border border-black/10 transition-all';
+          ? 'arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#EC1D24] text-white'
+          : 'arch-tab marvel-btn px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] bg-[#FAF7EE] text-[#0B0C10] hover:bg-[#FFD21F]';
       });
       renderArchive();
     }
@@ -1806,42 +1847,64 @@
         ? youtubeArchive
         : youtubeArchive.filter(v => v.cat === activeArchiveCat);
 
-      grid.innerHTML = items.map((v, idx) => `
+      grid.innerHTML = items.map((v, idx) => {
+        const issueNum = String(idx + 1).padStart(2, '0');
+        const yr = v.date.slice(0, 4);
+        return `
         <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer"
-           style="animation-delay:${idx * 65}ms"
-           class="deck-card tilt-25d group bg-[#F5F5F7] border border-black/10 hover:border-black/30 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl">
+           style="animation-delay:${idx * 55}ms"
+           class="deck-card marvel-card group flex flex-col justify-between overflow-hidden">
           <div>
-            <!-- Editorial Visual Header (100% self-contained, crisp SVG play badge) -->
-            <div class="relative h-32 bg-gradient-to-br ${v.accent} p-4 flex flex-col justify-between text-white">
-              <div class="flex items-center justify-between text-[10px] font-mono-tech opacity-85">
-                <span class="px-2 py-0.5 rounded bg-black/25 backdrop-blur-sm font-bold">${v.tag}</span>
-                <span>${v.date}</span>
+            <!-- Marvel Comic Issue Cover Frame -->
+            <div class="relative h-44 bg-gradient-to-br ${v.accent} overflow-hidden border-b-[2.5px] border-[#0B0C10]">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" decoding="async"
+                   onerror="this.style.display='none'"
+                   class="absolute inset-0 w-full h-full object-cover contrast-110 saturate-110 transition-transform duration-500 group-hover:scale-105" />
+              <!-- Comic Halftone & Dramatic Vignette -->
+              <div class="marvel-halftone-overlay absolute inset-0 opacity-45"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10]/85 via-black/20 to-black/35"></div>
+
+              <!-- Classic Marvel Top-Left Corner Box -->
+              <div class="absolute top-0 left-0 bg-[#FFD21F] text-[#0B0C10] border-r-2 border-b-2 border-[#0B0C10] px-2.5 py-1.5 leading-none text-center">
+                <div class="text-[8px] font-mono-tech font-black tracking-widest">NO.</div>
+                <div class="text-base font-black font-mono-tech">${issueNum}</div>
+                <div class="text-[8px] font-mono-tech font-bold border-t border-[#0B0C10]/40 pt-0.5 mt-0.5">${yr}</div>
               </div>
-              <div class="flex items-end justify-between">
-                <span class="text-[10px] font-mono-tech uppercase tracking-widest opacity-75">@ForexMongoliaClub</span>
-                <span class="w-9 h-9 rounded-full bg-white/20 group-hover:bg-white group-hover:text-[#111216] backdrop-blur-sm flex items-center justify-center transition-colors">
+
+              <!-- Top-Right Comic Series Ribbon -->
+              <div class="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-[#EC1D24] text-white border-2 border-[#0B0C10] shadow-[3px_3px_0_#0B0C10] text-[10px] font-mono-tech font-black uppercase tracking-wider -skew-x-6">
+                ${v.tag}
+              </div>
+
+              <!-- Bottom Cover Strip + Comic Action Play Button -->
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
+                <span class="px-2 py-0.5 bg-[#0B0C10]/85 border border-white/25 text-[9px] font-mono-tech font-bold text-white uppercase tracking-widest">
+                  @FOREXMONGOLIACLUB • ${v.date}
+                </span>
+                <span class="w-10 h-10 bg-[#EC1D24] group-hover:bg-[#FFD21F] text-white group-hover:text-[#0B0C10] border-2 border-[#0B0C10] shadow-[3px_3px_0_#0B0C10] flex items-center justify-center transition-colors">
                   <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </span>
               </div>
             </div>
 
+            <!-- Comic Panel Title & Narrator Caption Box -->
             <div class="p-4">
-              <h3 class="text-sm font-bold text-[#111216] group-hover:text-[#9B4A97] transition-colors leading-snug">
+              <h3 class="text-sm sm:text-[15px] font-black uppercase tracking-[-0.01em] text-[#0B0C10] group-hover:text-[#EC1D24] transition-colors leading-snug">
                 ${v.title}
               </h3>
-              <p class="mt-2 text-xs text-[#111216]/65 leading-relaxed">
+              <p class="mt-2.5 p-2.5 bg-[#FFF6CC] border-l-4 border-[#EC1D24] text-xs font-medium text-[#0B0C10]/85 leading-relaxed">
                 ${v.desc}
               </p>
             </div>
           </div>
 
-          <div class="px-4 py-3 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono-tech text-[#111216]/60">
-            <span>YouTube дээр үзэх</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+          <div class="px-4 py-2.5 bg-[#0B0C10] text-white flex items-center justify-between text-[10px] font-mono-tech font-black uppercase tracking-widest">
+            <span class="text-[#FFD21F]">ISSUE #${issueNum} • YOUTUBE</span>
+            <span class="text-white group-hover:text-[#EC1D24] transition-colors">ҮЗЭХ ↗</span>
           </div>
         </a>
-      `).join('');
-      bind25DTilt('#archiveGrid .tilt-25d');
+      `;
+      }).join('');
     }
 
     // ShotCraft 2.5D Pointer Orbit Camera Tilt helper
