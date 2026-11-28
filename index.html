@@ -423,20 +423,18 @@
       </div>
     </div>
 
-    <!-- CENTERPIECE: Macro-Lens Glowing Candlestick Canvas (hover reveals 2006–2026 eras) -->
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 mt-6 sm:mt-8">
-      <div class="relative w-full select-none rounded-2xl overflow-hidden border border-black/10 shadow-[0_18px_48px_rgba(11,13,34,0.18)]" style="height: clamp(300px, 40vw, 450px); background: radial-gradient(circle at 62% 48%, #161A3A 0%, #0B0D22 55%, #060712 100%);">
-        <canvas id="ribbonCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+    <!-- CENTERPIECE: Original 3D Kinetic Heritage Wave (hover reveals 2006–2026 eras) -->
+    <div class="relative w-full mt-2 sm:mt-4 select-none" style="height: clamp(290px, 38vw, 430px);">
+      <canvas id="ribbonCanvas" class="w-full h-full block cursor-crosshair"></canvas>
 
-        <!-- Floating Era HUD when hovering along the candlesticks -->
-        <div id="eraHud" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-4 right-5 sm:right-8 bg-[#0E1128]/90 backdrop-blur-md border border-white/15 text-white rounded-xl px-4 py-2.5 shadow-lg max-w-[260px]">
-          <div class="flex items-center justify-between gap-3">
-            <span id="hudYear" class="font-mono-tech text-xs font-extrabold text-[#FFB830]">2006</span>
-            <span class="font-mono-tech text-[10px] text-white/50 uppercase">ERA MILESTONE</span>
-          </div>
-          <div id="hudTitle" class="text-xs font-bold text-white mt-0.5">Монголын анхны форекс клуб</div>
-          <div id="hudNote" class="text-[11px] text-white/70 mt-0.5 leading-snug">Улаанбаатарт анхны трейдерүүдийн нэгдэл байгуулагдав.</div>
+      <!-- Floating Era HUD when hovering along the 3D wave -->
+      <div id="eraHud" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-4 right-5 sm:right-10 bg-white/90 backdrop-blur-md border border-black/10 text-[#111216] rounded-xl px-4 py-2.5 shadow-lg max-w-[260px]">
+        <div class="flex items-center justify-between gap-3">
+          <span id="hudYear" class="font-mono-tech text-xs font-extrabold text-[#9B4A97]">2006</span>
+          <span class="font-mono-tech text-[10px] text-[#111216]/45 uppercase">ERA MILESTONE</span>
         </div>
+        <div id="hudTitle" class="text-xs font-bold text-[#111216] mt-0.5">Монголын анхны форекс клуб</div>
+        <div id="hudNote" class="text-[11px] text-[#111216]/70 mt-0.5 leading-snug">Улаанбаатарт анхны трейдерүүдийн нэгдэл байгуулагдав.</div>
       </div>
     </div>
 
@@ -1457,72 +1455,37 @@
     }
 
     // =========================================================================
-    // 4. HERO MACRO-LENS 3D TILTED GLOWING CANDLESTICK BACKGROUND (Pinterest Ref Style)
+    // 4. ORIGINAL HERO 3D KINETIC HERITAGE WAVE RIBBON (60fps optimized!)
     // =========================================================================
     const ribbonCanvas = document.getElementById('ribbonCanvas');
     const rCtx = ribbonCanvas.getContext('2d');
     const eraHud = document.getElementById('eraHud');
 
-    let rWidth = 1200, rHeight = 440;
+    let rWidth = 1200, rHeight = 380;
     let mouseNormX = 0.5, mouseNormY = 0.5, mouseActive = false;
     let pulseWave = { active: false, origin: 0.5, radius: 0 };
 
-    function heroSeedRng(seed) {
-      let a = seed >>> 0;
-      return () => {
-        a |= 0; a = (a + 0x6D2B79F5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    const cRng = heroSeedRng(20061127);
-
-    // Build realistic ascending macro-perspective candlestick series (bottom-left -> top-right)
-    const NUM_CANDLES = 44;
-    const macroCandles = (() => {
-      const arr = [];
-      let p = 0.20;
-      for (let i = 0; i < NUM_CANDLES; i++) {
-        const u = i / (NUM_CANDLES - 1);
-        // Ascending diagonal uptrend with realistic consolidation pocket in the crisp center focal zone
-        const target = 0.16 + u * 0.68 + Math.sin(u * Math.PI * 3.2) * 0.09 - Math.exp(-Math.pow((u - 0.50) / 0.12, 2)) * 0.11;
-        const delta = (target - p) * 0.45 + (cRng() - 0.47) * 0.12;
-        const o = p;
-        const c = Math.max(0.08, Math.min(0.92, o + delta));
-        const high = Math.min(0.97, Math.max(o, c) + 0.04 + cRng() * 0.13);
-        const low = Math.max(0.03, Math.min(o, c) - 0.04 - cRng() * 0.12);
-        arr.push({
-          o, c, high, low,
-          isBull: c >= o,
-          hollow: cRng() > 0.46,  // signature mix of glowing hollow-outline + solid luminous candles!
-          phase: cRng() * Math.PI * 2
-        });
-        p = c;
-      }
-      return arr;
-    })();
-
-    // Floating Order-Book Telemetry Matrix (upper-left soft bokeh panel like reference)
-    const orderRows = [
-      { col: '#38E8FF', a: '81.378', b: '2006' },
-      { col: '#F43F7A', a: '4.19 360', b: '2008' },
-      { col: '#FFB830', a: '9317.85', b: '2012' },
-      { col: '#38E8FF', a: '9.41581', b: '2018' },
-      { col: '#F43F7A', a: '5304.21', b: '2026' }
+    const slabPalette = [
+      { top: '#58A7E8', side: '#2D6296', edge: '#89C8F7' },
+      { top: '#B94BA8', side: '#6E2664', edge: '#E07FD1' },
+      { top: '#D14B65', side: '#7E2438', edge: '#F07D92' },
+      { top: '#2B3140', side: '#151821', edge: '#4B546B' },
+      { top: '#8C3F92', side: '#4F1F54', edge: '#BC6FC2' },
+      { top: '#3D7BB8', side: '#204973', edge: '#6BA7E0' },
+      { top: '#B53B56', side: '#6B1D2F', edge: '#DF6982' },
+      { top: '#353C4E', side: '#1A1E28', edge: '#58627A' }
     ];
 
-    // Floating bokeh orbs
-    const bokehDots = Array.from({ length: 14 }, () => ({
-      x: cRng(), y: cRng(), r: 6 + cRng() * 18,
-      col: cRng() > 0.5 ? 'rgba(56, 232, 255, 0.14)' : (cRng() > 0.5 ? 'rgba(255, 184, 48, 0.15)' : 'rgba(244, 63, 122, 0.14)'),
-      phase: cRng() * Math.PI * 2
+    const microTicks = Array.from({ length: 24 }, (_, i) => ({
+      x: 0.04 + (i / 24) * 0.92 + ((i * 17) % 10 - 5) * 0.005,
+      y: i % 2 === 0 ? (0.10 + ((i * 7) % 18) * 0.01) : (0.76 + ((i * 11) % 16) * 0.01),
+      val: (2006 + (i % 21)).toString(),
+      phase: i * 0.7
     }));
 
     function resizeRibbon() {
       const rect = ribbonCanvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       rWidth = rect.width;
       rHeight = rect.height;
       ribbonCanvas.width = Math.round(rWidth * dpr);
@@ -1557,19 +1520,18 @@
       selectChapter(eraIdx);
     });
 
-    function drawStarFlare(ctx, x, y, size, color) {
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.2;
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
       ctx.beginPath();
-      ctx.moveTo(x - size, y); ctx.lineTo(x + size, y);
-      ctx.moveTo(x, y - size); ctx.lineTo(x, y + size);
-      ctx.stroke();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.arc(x, y, size * 0.22, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
     }
 
     let heroVisible = true;
@@ -1582,7 +1544,7 @@
 
     function renderRibbon(timeMs) {
       requestAnimationFrame(renderRibbon);
-      if (!heroVisible || (typeof introRunning !== 'undefined' && introRunning)) return;
+      if (!heroVisible) return;
 
       const t = timeMs * 0.001;
       rCtx.clearRect(0, 0, rWidth, rHeight);
@@ -1592,195 +1554,104 @@
         if (pulseWave.radius > 1.4) pulseWave.active = false;
       }
 
-      const camShiftX = mouseActive ? (mouseNormX - 0.5) * -28 : Math.sin(t * 0.35) * 14;
-      const camShiftY = mouseActive ? (mouseNormY - 0.5) * -16 : Math.cos(t * 0.28) * 8;
-
-      // 1. Ambient atmospheric indigo/magenta/amber light clouds
-      const bgGlow1 = rCtx.createRadialGradient(rWidth * 0.72, rHeight * 0.35, 10, rWidth * 0.72, rHeight * 0.35, rWidth * 0.42);
-      bgGlow1.addColorStop(0, 'rgba(244, 63, 122, 0.16)');
-      bgGlow1.addColorStop(0.5, 'rgba(255, 184, 48, 0.06)');
-      bgGlow1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      rCtx.fillStyle = bgGlow1;
-      rCtx.fillRect(0, 0, rWidth, rHeight);
-
-      const bgGlow2 = rCtx.createRadialGradient(rWidth * 0.32, rHeight * 0.65, 10, rWidth * 0.32, rHeight * 0.65, rWidth * 0.42);
-      bgGlow2.addColorStop(0, 'rgba(56, 232, 255, 0.12)');
-      bgGlow2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      rCtx.fillStyle = bgGlow2;
-      rCtx.fillRect(0, 0, rWidth, rHeight);
-
-      // 2. Floating Bokeh Orbs
-      bokehDots.forEach(d => {
-        const bx = d.x * rWidth + camShiftX * 0.6;
-        const by = d.y * rHeight + Math.sin(t * 0.6 + d.phase) * 8 + camShiftY * 0.6;
-        rCtx.fillStyle = d.col;
-        rCtx.beginPath();
-        rCtx.arc(bx, by, d.r, 0, Math.PI * 2);
-        rCtx.fill();
-      });
-
-      // 3. Apply Macro-Lens Perspective Plane Transform
-      rCtx.save();
-      rCtx.translate(rWidth * 0.5 + camShiftX, rHeight * 0.52 + camShiftY);
-      rCtx.transform(1, -0.09, 0.04, 1, 0, 0);
-      rCtx.translate(-rWidth * 0.5, -rHeight * 0.52);
-
-      // Perspective Hairline Grid (batched single path for max speed)
-      rCtx.strokeStyle = 'rgba(120, 165, 255, 0.09)';
-      rCtx.lineWidth = 1;
-      rCtx.beginPath();
-      for (let gx = 0; gx <= 12; gx++) {
-        const x = (gx / 12) * rWidth;
-        rCtx.moveTo(x, -80); rCtx.lineTo(x, rHeight + 80);
+      // 1. Delicate floating year micro-ticks
+      rCtx.font = '500 10px "SF Mono", ui-monospace, monospace';
+      rCtx.fillStyle = 'rgba(17, 18, 22, 0.34)';
+      for (let m = 0; m < microTicks.length; m++) {
+        const mt = microTicks[m];
+        const px = mt.x * rWidth + (mouseActive ? (mouseNormX - 0.5) * -14 : 0);
+        const py = mt.y * rHeight + Math.sin(t * 0.9 + mt.phase) * 3.5;
+        rCtx.fillText(mt.val, px, py);
       }
-      for (let gy = 1; gy <= 5; gy++) {
-        const y = (gy / 6) * rHeight;
-        rCtx.moveTo(-60, y); rCtx.lineTo(rWidth + 60, y);
-      }
-      rCtx.stroke();
 
-      // Upper-Left Order-Book Telemetry Box (zero shadowBlur!)
-      rCtx.strokeStyle = 'rgba(130, 175, 255, 0.18)';
-      rCtx.lineWidth = 1;
-      rCtx.strokeRect(rWidth * 0.06, rHeight * 0.07, 175, 118);
-      rCtx.font = '700 11px "SF Mono", ui-monospace, monospace';
-      orderRows.forEach((row, idx) => {
-        const ry = rHeight * 0.12 + idx * 20;
-        rCtx.fillStyle = row.col;
-        rCtx.fillText(row.b, rWidth * 0.075, ry);
-        rCtx.fillText(row.a, rWidth * 0.075 + 58, ry);
-      });
+      // 2. Compute 3D slabs along the sweeping helical heritage wave
+      const count = rWidth < 640 ? 40 : 64;
+      const cardW = Math.max(24, Math.min(44, rWidth * 0.033));
+      const cardH = Math.max(66, Math.min(122, rHeight * 0.33));
+      const thickness = Math.max(7, cardW * 0.28);
 
-      // 4. Compute Candlesticks + Cyan MA Indicator Curves + Amber Breakout Line
-      const padX = rWidth * 0.04;
-      const usableW = rWidth - padX * 2;
-      const stepX = usableW / NUM_CANDLES;
-      const ma1Pts = [];
-      const ma2Pts = [];
-      const candleDrawList = [];
+      const cards = [];
+      for (let i = 0; i < count; i++) {
+        const u = i / (count - 1);
+        const cx = -cardW * 0.5 + u * (rWidth + cardW);
 
-      for (let i = 0; i < NUM_CANDLES; i++) {
-        const src = macroCandles[i];
-        const u = i / (NUM_CANDLES - 1);
-        const cx = padX + (i + 0.5) * stepX;
+        const distCenter = u - 0.52;
+        const crest = Math.exp(-Math.pow(distCenter / 0.11, 2));
+        const waveY =
+          Math.sin(u * Math.PI * 3.1 - t * 0.85) * (rHeight * 0.085) -
+          crest * (rHeight * 0.14);
 
-        const breath = Math.sin(t * 1.35 + i * 0.38 + src.phase) * 0.018;
-        let pulse = 0;
+        let mouseInfluence = 0;
+        if (mouseActive) {
+          const dm = Math.abs(u - mouseNormX);
+          mouseInfluence = Math.exp(-Math.pow(dm / 0.13, 2));
+        }
+
+        let pulseLift = 0;
         if (pulseWave.active) {
           const dp = Math.abs(Math.abs(u - pulseWave.origin) - pulseWave.radius);
-          pulse = Math.exp(-Math.pow(dp / 0.06, 2)) * 0.07;
+          pulseLift = Math.exp(-Math.pow(dp / 0.06, 2)) * 22;
         }
-        const sh = breath + pulse;
 
-        const depthScale = 0.85 + u * 0.55;
-        const yH = rHeight * (1 - Math.min(0.97, src.high + sh));
-        const yL = rHeight * (1 - Math.max(0.03, src.low + sh));
-        const yO = rHeight * (1 - Math.min(0.93, Math.max(0.06, src.o + sh)));
-        const yC = rHeight * (1 - Math.min(0.93, Math.max(0.06, src.c + sh)));
-        const yTop = Math.min(yO, yC);
-        const bH = Math.max(10, Math.abs(yC - yO));
+        const cy = rHeight * 0.52 + waveY - mouseInfluence * (mouseNormY - 0.5) * 42 - pulseLift;
 
-        const distFocal = Math.max(0, Math.abs(u - 0.45) - 0.16);
-        const dofBlur = Math.min(6.5, distFocal * 16.5);
+        const twist =
+          Math.sin(u * Math.PI * 2.6 - t * 0.65) * 0.62 +
+          crest * 0.85 * Math.sign(distCenter || 1) +
+          mouseInfluence * 0.45;
 
-        ma1Pts.push({ x: cx, y: Math.min(rHeight * 0.94, (yTop + bH) + 34 + Math.sin(u * 9 + t * 0.9) * 14) });
-        ma2Pts.push({ x: cx, y: Math.min(rHeight * 0.96, (yTop + bH) + 74 + Math.cos(u * 6 - t * 0.7) * 18) });
+        const tiltY = Math.cos(u * Math.PI * 2.4 - t * 0.55) * 0.72;
+        const zDepth = Math.sin(u * Math.PI * 2.4 - t * 0.55) * 45 + crest * 55 + mouseInfluence * 30;
+        const scale = 0.82 + (zDepth + 60) / 340;
 
-        candleDrawList.push({ i, u, cx, yH, yL, yTop, bH, depthScale, dofBlur, isBull: src.isBull, hollow: src.hollow });
+        cards.push({
+          i, u, cx, cy, twist, tiltY, zDepth, scale,
+          palette: slabPalette[i % slabPalette.length]
+        });
       }
 
-      // 5. Fast 2-Pass Glowing Cyan Moving-Average Curves (zero shadowBlur!)
-      const drawFastGlowCurve = (pts, haloCol, coreCol, lw) => {
-        rCtx.beginPath();
-        rCtx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const mx = (pts[i].x + pts[i + 1].x) * 0.5;
-          const my = (pts[i].y + pts[i + 1].y) * 0.5;
-          rCtx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
-        }
-        rCtx.strokeStyle = haloCol;
-        rCtx.lineWidth = lw + 5;
-        rCtx.stroke();
-        rCtx.strokeStyle = coreCol;
-        rCtx.lineWidth = lw;
-        rCtx.stroke();
-      };
+      cards.sort((a, b) => a.zDepth - b.zDepth);
 
-      drawFastGlowCurve(ma1Pts, 'rgba(56, 232, 255, 0.22)', 'rgba(56, 232, 255, 0.9)', 1.7);
-      drawFastGlowCurve(ma2Pts, 'rgba(56, 232, 255, 0.12)', 'rgba(56, 232, 255, 0.46)', 1.2);
+      // 3. Render each 3D extruded rounded slab (fast translucent drop-shadow, zero shadowBlur!)
+      for (let idx = 0; idx < cards.length; idx++) {
+        const c = cards[idx];
+        const w = cardW * c.scale;
+        const h = cardH * c.scale;
+        const r = Math.min(9, w * 0.24);
+        const extrudeX = Math.cos(c.tiltY) * thickness * c.scale;
+        const extrudeY = Math.sin(c.tiltY) * thickness * 0.45 * c.scale + 4;
 
-      // 6. Ultra-Fast Glowing Amber-Gold & Rose-Magenta Candlesticks with Simulated Tilt-Shift Bokeh (ZERO ctx.filter / shadowBlur!)
-      for (let idx = 0; idx < candleDrawList.length; idx++) {
-        const c = candleDrawList[idx];
-        const w = Math.max(6, Math.min(18, stepX * 0.48 * c.depthScale));
-        const x0 = c.cx - w * 0.5;
-        const isSoft = c.dofBlur > 0.55;
-        const glowPad = isSoft ? 4 + c.dofBlur * 1.4 : 4;
-        const alphaBase = isSoft ? Math.max(0.32, 0.85 - c.dofBlur * 0.08) : 1;
+        rCtx.save();
+        rCtx.translate(c.cx, c.cy);
+        rCtx.rotate(c.twist);
 
-        const haloRgba = c.isBull ? 'rgba(255, 193, 59, 0.16)' : 'rgba(244, 63, 122, 0.18)';
-        const haloOuter = c.isBull ? 'rgba(255, 193, 59, 0.08)' : 'rgba(244, 63, 122, 0.09)';
-        const colMain = c.isBull ? '#FFC13B' : '#F43F7A';
-        const colCore = c.isBull ? '#FFF0A8' : '#FF85AE';
+        // Fast soft ambient shadow on light-gray backdrop (replaces expensive shadowBlur!)
+        drawRoundedRectPath(rCtx, -w / 2 - 4, -h / 2 + 12 * c.scale, w + 4, h + 4, r + 2);
+        rCtx.fillStyle = 'rgba(17, 18, 22, 0.10)';
+        rCtx.fill();
 
-        // Soft luminous bloom halo (replaces expensive Gaussian blur & shadowBlur!)
-        rCtx.fillStyle = haloOuter;
-        rCtx.fillRect(x0 - glowPad * 1.7, c.yTop - glowPad * 1.5, w + glowPad * 3.4, c.bH + glowPad * 3);
-        rCtx.fillStyle = haloRgba;
-        rCtx.fillRect(x0 - glowPad * 0.75, c.yTop - glowPad * 0.65, w + glowPad * 1.5, c.bH + glowPad * 1.3);
+        // 3D Extruded side thickness
+        drawRoundedRectPath(rCtx, -w / 2 + extrudeX, -h / 2 + extrudeY, w, h, r);
+        rCtx.fillStyle = c.palette.side;
+        rCtx.fill();
 
-        // Tall needle-thin glowing wick
-        rCtx.globalAlpha = alphaBase;
-        rCtx.strokeStyle = colMain;
-        rCtx.lineWidth = isSoft ? Math.max(1.8, 1.4 + c.dofBlur * 0.35) : Math.max(1.1, 1.3 * c.depthScale);
-        rCtx.beginPath();
-        rCtx.moveTo(c.cx, c.yH);
-        rCtx.lineTo(c.cx, c.yL);
+        // Main lit front face
+        const grad = rCtx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+        grad.addColorStop(0, c.palette.edge);
+        grad.addColorStop(0.28, c.palette.top);
+        grad.addColorStop(1, c.palette.side);
+
+        drawRoundedRectPath(rCtx, -w / 2, -h / 2, w, h, r);
+        rCtx.fillStyle = grad;
+        rCtx.fill();
+
+        // Subtle glossy top-edge specular rim
+        rCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        rCtx.lineWidth = 1;
         rCtx.stroke();
 
-        // Candle body (hollow outline vs solid luminous fill)
-        if (c.hollow) {
-          rCtx.fillStyle = 'rgba(10, 12, 28, 0.72)';
-          rCtx.fillRect(x0, c.yTop, w, c.bH);
-          rCtx.strokeStyle = colCore;
-          rCtx.lineWidth = isSoft ? 2.2 : 1.6;
-          rCtx.strokeRect(x0, c.yTop, w, c.bH);
-        } else {
-          rCtx.fillStyle = colMain;
-          rCtx.fillRect(x0, c.yTop, w, c.bH);
-          rCtx.fillStyle = colCore;
-          rCtx.fillRect(x0 + 1, c.yTop + 1, Math.max(2, w - 2), Math.max(3, c.bH * 0.32));
-        }
-        rCtx.globalAlpha = 1;
-
-        if (!isSoft && (c.i === 16 || c.i === 23)) {
-          drawStarFlare(rCtx, c.cx, c.yH - 4, 6 + Math.sin(t * 4 + c.i) * 2, '#9BEFFF');
-        }
+        rCtx.restore();
       }
-
-      // 7. Signature Bright Amber Breakout Trend Line (fast 2-pass glow!)
-      const pStart = candleDrawList[18];
-      const pDip   = candleDrawList[22];
-      if (pStart && pDip) {
-        rCtx.beginPath();
-        rCtx.moveTo(pStart.cx, pStart.yTop);
-        rCtx.lineTo(pStart.cx + stepX * 1.4, pStart.yTop - 32);
-        rCtx.lineTo(pDip.cx, pDip.yTop + 26);
-        rCtx.lineTo(pDip.cx + stepX * 9.5, -50);
-        rCtx.strokeStyle = 'rgba(255, 159, 28, 0.28)';
-        rCtx.lineWidth = 7;
-        rCtx.stroke();
-        rCtx.strokeStyle = '#FFD166';
-        rCtx.lineWidth = 2.2;
-        rCtx.stroke();
-
-        const spT = (t * 0.45) % 1;
-        const bx = pDip.cx + (stepX * 9.5) * spT;
-        const by = (pDip.yTop + 26) + (-50 - (pDip.yTop + 26)) * spT;
-        drawStarFlare(rCtx, bx, by, 7, '#FFE9A3');
-      }
-
-      rCtx.restore();
     }
 
     // Subtle live market pulse in footer/hero strip
