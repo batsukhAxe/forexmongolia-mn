@@ -496,57 +496,66 @@
         </div>
       </div>
 
-      <!-- Interactive Year Selector Strip -->
-      <div id="timelineTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
-        <!-- Populated by JS -->
+      <!-- Interactive 5-Panel Cinema Storyboard Sheet (SC-01 .. SC-05) -->
+      <div id="timelineTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <!-- Populated by JS as 16:9 Storyboard Panels -->
       </div>
 
-      <!-- Active Chapter Storytelling Stage (ShotCraft DigitRoll + 2.5D Card Deal) -->
-      <div id="chapterStage" class="bg-[#F5F5F7] border border-black/10 rounded-2xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
+      <!-- Director's Active Scene Detail & Script Stage -->
+      <div id="chapterStage" class="bg-[#F5F5F7] border border-black/10 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
         <div class="reel-bar mb-6">
           <div id="reelProgressFill" class="reel-bar-fill"></div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: ShotCraft DigitRoll Year Odometer + Chapter Metadata -->
-          <div class="lg:col-span-4 lg:border-r lg:border-black/10 lg:pr-8">
-            <div class="flex items-center justify-between">
-              <div id="chLabel" class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#9B4A97] font-bold">БҮЛЭГ 01</div>
-              <span class="text-[10px] font-mono-tech text-[#111216]/40 uppercase">SHOTCRAFT REEL</span>
+          <!-- Left: Enlarged Active 16:9 Storyboard Frame + Slate Metadata -->
+          <div class="lg:col-span-5 lg:border-r lg:border-black/10 lg:pr-8">
+            <div class="flex items-center justify-between mb-3">
+              <div id="chLabel" class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#9B4A97] font-bold">SCENE 01</div>
+              <span id="chCameraTag" class="text-[10px] font-mono-tech text-[#111216]/50 uppercase px-2 py-0.5 rounded bg-black/[0.05]">CAM: WIDE ESTABLISH</span>
             </div>
-            <div id="chYear" class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-[-0.04em] text-[#111216] mt-2 leading-none font-mono-tech">2006</div>
-            <div id="chEraSubtitle" class="text-xs font-mono-tech uppercase tracking-[0.08em] text-[#111216]/55 mt-3">ЭХЛЭЛИЙН ЦЭГ</div>
+
+            <!-- Enlarged 16:9 Storyboard Artwork Preview -->
+            <div id="chArtStage" class="w-full aspect-video rounded-xl overflow-hidden border border-black/15 bg-[#121521] shadow-inner mb-4 relative">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="flex items-baseline justify-between gap-3">
+              <div id="chYear" class="text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#111216] leading-none font-mono-tech">2006</div>
+              <div id="chEraSubtitle" class="text-[11px] font-mono-tech uppercase tracking-[0.08em] text-[#9B4A97] font-bold">ЭХЛЭЛИЙН ЦЭГ</div>
+            </div>
 
             <!-- Era Principle Callout -->
-            <div class="mt-6 pt-5 border-t border-black/10">
-              <div class="text-[10px] font-mono-tech uppercase tracking-[0.1em] text-[#111216]/45 mb-1.5" data-i18n="eraLessonLabel">ТУХАЙН ҮЕИЙН ЗАРЧИМ</div>
-              <p id="chQuote" class="text-sm font-semibold italic text-[#111216]/85 leading-relaxed">
+            <div class="mt-4 pt-4 border-t border-black/10">
+              <div class="text-[10px] font-mono-tech uppercase tracking-[0.1em] text-[#111216]/45 mb-1" data-i18n="eraLessonLabel">ТУХАЙН ҮЕИЙН ЗАРЧИМ</div>
+              <p id="chQuote" class="text-xs sm:text-sm font-semibold italic text-[#111216]/85 leading-relaxed">
                 "Зах зээлийг таамаглах биш, ойлгох нь амжилтын эхлэл."
               </p>
             </div>
           </div>
 
-          <!-- Right: Narrative & Milestones -->
-          <div class="lg:col-span-8 flex flex-col justify-between">
+          <!-- Right: Scene Script, Narrative & 3 Key Milestones -->
+          <div class="lg:col-span-7 flex flex-col justify-between h-full">
             <div>
+              <div class="text-[10px] font-mono-tech uppercase tracking-[0.14em] text-[#111216]/45 mb-1.5">STORYBOARD SCRIPT / ACTION NOTES</div>
               <h3 id="chTitle" class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#111216]">
                 Монголд хамгийн анхны форекс клуб мэндлэв
               </h3>
-              <p id="chBody" class="mt-4 text-sm sm:text-[15px] leading-[1.78] text-[#111216]/75">
+              <p id="chBody" class="mt-3.5 text-sm sm:text-[15px] leading-[1.78] text-[#111216]/75">
                 <!-- Populated by JS -->
               </p>
 
-              <!-- 3 Key Milestones of the Chapter -->
+              <!-- 3 Key Milestones of the Scene -->
               <div id="chHighlights" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <!-- Populated by JS -->
               </div>
             </div>
 
-            <!-- Chapter Prev / Next Controls -->
+            <!-- Storyboard Scene Prev / Next Controls -->
             <div class="mt-8 pt-5 border-t border-black/[0.08] flex items-center justify-between">
               <button onclick="stepChapter(-1)" class="px-4 py-2 rounded-lg border border-black/15 hover:bg-black/5 text-xs font-mono-tech font-bold uppercase tracking-wider transition-colors" data-i18n="btnPrev">
                 ← ӨМНӨХ БҮЛЭГ
               </button>
-              <span id="chProgressText" class="text-xs font-mono-tech text-[#111216]/50">01 / 05</span>
+              <span id="chProgressText" class="text-xs font-mono-tech text-[#111216]/50">SC-01 / 05</span>
               <button onclick="stepChapter(1)" class="px-4 py-2 rounded-lg bg-[#111216] text-white hover:bg-[#9B4A97] text-xs font-mono-tech font-bold uppercase tracking-wider transition-colors" data-i18n="btnNext">
                 ДАРААГИЙН БҮЛЭГ →
               </button>
@@ -1305,25 +1314,154 @@
     }
 
     // =========================================================================
-    // 3. TIMELINE RENDERING
+    // 3. CINEMA STORYBOARD RENDERING (5-Panel Contact Sheet + Director Preview)
     // =========================================================================
+    const storyboardMeta = [
+      {
+        tc: '00:00:06',
+        cam: 'CAM: WIDE ESTABLISH',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sb1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14182B"/><stop offset="100%" stop-color="#281C3E"/></linearGradient>
+            <linearGradient id="sb1sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFC13B"/><stop offset="100%" stop-color="#F43F7A" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sb1bg)"/>
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="1"><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="106" y1="0" x2="106" y2="180"/><line x1="214" y1="0" x2="214" y2="180"/></g>
+          <circle cx="160" cy="125" r="46" fill="url(#sb1sun)" opacity="0.55"/>
+          <path d="M0 132 L42 118 L86 126 L130 108 L175 122 L230 104 L280 120 L320 112 L320 180 L0 180 Z" fill="#0B0E1A"/>
+          <polyline points="24,136 68,124 102,130 144,98 186,106 232,68 286,52" fill="none" stroke="#38E8FF" stroke-width="2.2"/>
+          <g stroke-width="1.5">
+            <line x1="144" y1="84" x2="144" y2="112" stroke="#FFC13B"/><rect x="139" y="92" width="10" height="14" rx="1.5" fill="#FFC13B"/>
+            <line x1="186" y1="90" x2="186" y2="120" stroke="#F43F7A"/><rect x="181" y="98" width="10" height="13" rx="1.5" fill="#F43F7A"/>
+            <line x1="232" y1="54" x2="232" y2="86" stroke="#FFC13B"/><rect x="227" y="62" width="10" height="16" rx="1.5" fill="#FFC13B"/>
+          </g>
+          <text x="14" y="24" fill="#38E8FF" font-size="9" font-family="monospace" font-weight="700">UB • FIRST DESK</text>
+          <text x="252" y="24" fill="rgba(255,255,255,0.55)" font-size="9" font-family="monospace">EST. 2006</text>
+          <path d="M10 18 V10 H18 M310 18 V10 H302 M10 162 V170 H18 M310 162 V170 H302" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        tc: '00:00:18',
+        cam: 'CAM: TIGHT DOLLY IN',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sb2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1D101B"/><stop offset="100%" stop-color="#0E1322"/></linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sb2bg)"/>
+          <g stroke="rgba(255,255,255,0.07)" stroke-width="1"><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="120" x2="320" y2="120"/></g>
+          <path d="M18 48 L72 60 L118 116 L152 88 L184 134 L236 102 L298 76" fill="none" stroke="#F43F7A" stroke-width="2.5"/>
+          <line x1="20" y1="134" x2="300" y2="134" stroke="#38E8FF" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <path d="M160 46 L186 58 V84 C186 103 174 116 160 122 C146 116 134 103 134 84 V58 Z" fill="rgba(56,232,255,0.12)" stroke="#38E8FF" stroke-width="2"/>
+          <polyline points="149,84 157,92 173,74" fill="none" stroke="#FFC13B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="14" y="24" fill="#F43F7A" font-size="9" font-family="monospace" font-weight="700">2008 STRESS TEST</text>
+          <text x="234" y="148" fill="#38E8FF" font-size="8.5" font-family="monospace">STOP-LOSS SHIELD</text>
+          <path d="M10 18 V10 H18 M310 18 V10 H302 M10 162 V170 H18 M310 162 V170 H302" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        tc: '00:00:34',
+        cam: 'CAM: ORBIT TRACKING',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sb3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#13192D"/><stop offset="100%" stop-color="#221536"/></linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sb3bg)"/>
+          <g stroke="rgba(56,232,255,0.28)" stroke-width="1.2">
+            <line x1="160" y1="90" x2="72" y2="58"/><line x1="160" y1="90" x2="248" y2="56"/>
+            <line x1="160" y1="90" x2="64" y2="128"/><line x1="160" y1="90" x2="256" y2="130"/>
+            <line x1="72" y1="58" x2="248" y2="56"/><line x1="64" y1="128" x2="256" y2="130"/>
+          </g>
+          <circle cx="160" cy="90" r="24" fill="rgba(155,74,151,0.28)" stroke="#E07FD1" stroke-width="2"/>
+          <text x="160" y="94" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="monospace" font-weight="700">CLUB</text>
+          <g fill="#38E8FF">
+            <circle cx="72" cy="58" r="6"/><circle cx="248" cy="56" r="6"/>
+            <circle cx="64" cy="128" r="6" fill="#FFC13B"/><circle cx="256" cy="130" r="6" fill="#F43F7A"/>
+          </g>
+          <text x="14" y="24" fill="#E07FD1" font-size="9" font-family="monospace" font-weight="700">TRADER NETWORK</text>
+          <text x="234" y="24" fill="rgba(255,255,255,0.55)" font-size="9" font-family="monospace">2012–2016</text>
+          <path d="M10 18 V10 H18 M310 18 V10 H302 M10 162 V170 H18 M310 162 V170 H302" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        tc: '00:00:49',
+        cam: 'CAM: STUDIO LIVE',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sb4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E1729"/><stop offset="100%" stop-color="#18122B"/></linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sb4bg)"/>
+          <rect x="34" y="34" width="252" height="114" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(56,232,255,0.35)" stroke-width="1.4"/>
+          <path d="M48 118 Q92 92 130 106 T214 78 T272 64" fill="none" stroke="#38E8FF" stroke-width="2.2"/>
+          <circle cx="160" cy="91" r="22" fill="#F43F7A" opacity="0.92"/>
+          <polygon points="154,81 172,91 154,101" fill="#FFFFFF"/>
+          <circle cx="52" cy="48" r="4" fill="#F43F7A"/>
+          <text x="62" y="51" fill="#FFFFFF" font-size="8.5" font-family="monospace" font-weight="700">ON AIR • @FOREXMONGOLIACLUB</text>
+          <text x="14" y="22" fill="#38E8FF" font-size="9" font-family="monospace" font-weight="700">DIGITAL ERA</text>
+          <text x="234" y="22" fill="rgba(255,255,255,0.55)" font-size="9" font-family="monospace">2017–2022</text>
+          <path d="M10 18 V10 H18 M310 18 V10 H302 M10 162 V170 H18 M310 162 V170 H302" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        tc: '00:01:06',
+        cam: 'CAM: HERO CRANE UP',
+        svg: `<svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sb5bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14132C"/><stop offset="100%" stop-color="#261233"/></linearGradient>
+            <linearGradient id="sb5ray" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#38E8FF"/><stop offset="55%" stop-color="#FFC13B"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sb5bg)"/>
+          <circle cx="160" cy="96" r="52" fill="none" stroke="rgba(255,193,59,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <polyline points="26,144 94,124 146,132 204,76 284,36" fill="none" stroke="url(#sb5ray)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="284" cy="36" r="5" fill="#FFF0A8"/>
+          <text x="160" y="98" text-anchor="middle" fill="#FFFFFF" font-size="28" font-family="monospace" font-weight="800">20 YR</text>
+          <text x="160" y="114" text-anchor="middle" fill="#FFC13B" font-size="9" font-family="monospace" letter-spacing="2">2006 — 2026</text>
+          <text x="14" y="24" fill="#FFC13B" font-size="9" font-family="monospace" font-weight="700">NEXT GEN + AVATRADE</text>
+          <path d="M10 18 V10 H18 M310 18 V10 H302 M10 162 V170 H18 M310 162 V170 H302" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+        </svg>`
+      }
+    ];
+
     function renderTimelineTabs() {
       const container = document.getElementById('timelineTabs');
       container.innerHTML = chapters.map((ch, idx) => {
         const isActive = idx === activeChapterIdx;
+        const meta = storyboardMeta[idx] || storyboardMeta[0];
         return `
-          <button onclick="selectChapter(${idx})" class="text-left p-3.5 rounded-xl border transition-all ${
+          <button onclick="selectChapter(${idx})" class="group text-left rounded-2xl border overflow-hidden transition-all duration-200 flex flex-col ${
             isActive
-              ? 'bg-[#111216] text-white border-[#111216] shadow-md'
-              : 'bg-[#F4F4F6] text-[#111216] border-black/10 hover:border-black/30'
+              ? 'bg-[#111216] text-white border-[#9B4A97] ring-2 ring-[#9B4A97]/35 shadow-xl -translate-y-1'
+              : 'bg-[#F7F7F9] text-[#111216] border-black/10 hover:border-[#9B4A97]/50 hover:-translate-y-0.5 shadow-sm'
           }">
-            <div class="flex items-center justify-between text-[10px] font-mono-tech ${isActive ? 'text-[#E07FD1]' : 'text-[#9B4A97]'} font-bold">
-              <span>${ch.num}</span>
-              <span>${isActive ? '●' : ''}</span>
+            <!-- Storyboard Film Slate Header -->
+            <div class="px-3 py-2 flex items-center justify-between text-[10px] font-mono-tech border-b ${
+              isActive ? 'border-white/10 bg-white/[0.04]' : 'border-black/[0.06] bg-black/[0.025]'
+            }">
+              <span class="font-bold ${isActive ? 'text-[#E07FD1]' : 'text-[#9B4A97]'}">SC-${ch.num}</span>
+              <span class="${isActive ? 'text-white/55' : 'text-[#111216]/45'}">${meta.tc}</span>
+              <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#38E8FF]' : 'bg-black/15'}"></span>
             </div>
-            <div class="text-sm sm:text-base font-extrabold font-mono-tech mt-1">${ch.year}</div>
-            <div class="text-[10px] uppercase tracking-wider mt-0.5 truncate ${isActive ? 'text-white/70' : 'text-[#111216]/55'}">
-              ${currentLang === 'mn' ? ch.eraMn : ch.eraEn}
+
+            <!-- 16:9 Cinema Frame Artwork -->
+            <div class="w-full aspect-video bg-[#111524] overflow-hidden relative">
+              ${meta.svg}
+            </div>
+
+            <!-- Storyboard Caption & Action Note -->
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-sm font-extrabold font-mono-tech">${ch.year}</span>
+                  <span class="text-[9px] font-mono-tech uppercase tracking-wider truncate ${isActive ? 'text-[#38E8FF]' : 'text-[#9B4A97]'}">
+                    ${currentLang === 'mn' ? ch.eraMn : ch.eraEn}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-[11px] font-semibold leading-snug line-clamp-2 ${isActive ? 'text-white/85' : 'text-[#111216]/75'}">
+                  ${currentLang === 'mn' ? ch.titleMn : ch.titleEn}
+                </p>
+              </div>
+              <div class="mt-2.5 pt-2 border-t ${isActive ? 'border-white/10 text-white/45' : 'border-black/[0.06] text-[#111216]/40'} text-[9px] font-mono-tech uppercase tracking-wider">
+                ${meta.cam}
+              </div>
             </div>
           </button>
         `;
@@ -1390,18 +1528,24 @@
 
     function renderChapter(idx) {
       const ch = chapters[idx];
+      const meta = storyboardMeta[idx] || storyboardMeta[0];
       const stage = document.getElementById('chapterStage');
       stage.classList.remove('story-animate');
       void stage.offsetWidth;
       stage.classList.add('story-animate');
 
-      document.getElementById('chLabel').textContent = currentLang === 'mn' ? `БҮЛЭГ ${ch.num}` : `CHAPTER ${ch.num}`;
+      document.getElementById('chLabel').textContent = currentLang === 'mn' ? `ҮЗЭГДЭЛ ${ch.num} • ${meta.tc}` : `SCENE ${ch.num} • ${meta.tc}`;
+      const camEl = document.getElementById('chCameraTag');
+      if (camEl) camEl.textContent = meta.cam;
+      const artEl = document.getElementById('chArtStage');
+      if (artEl) artEl.innerHTML = meta.svg;
+
       renderDigitRoll(document.getElementById('chYear'), ch.year);
       document.getElementById('chEraSubtitle').textContent = currentLang === 'mn' ? ch.eraMn : ch.eraEn;
       document.getElementById('chTitle').textContent = currentLang === 'mn' ? ch.titleMn : ch.titleEn;
       document.getElementById('chBody').textContent = currentLang === 'mn' ? ch.bodyMn : ch.bodyEn;
       document.getElementById('chQuote').textContent = currentLang === 'mn' ? ch.quoteMn : ch.quoteEn;
-      document.getElementById('chProgressText').textContent = `${ch.num} / 0${chapters.length}`;
+      document.getElementById('chProgressText').textContent = `SC-${ch.num} / 0${chapters.length}`;
 
       if (!storyReelPlaying) {
         const fill = document.getElementById('reelProgressFill');
@@ -1409,7 +1553,6 @@
         fill.style.width = `${((idx + 1) / chapters.length) * 100}%`;
       }
 
-      // ShotCraft staggered deck-deal highlights
       const list = currentLang === 'mn' ? ch.highlightsMn : ch.highlightsEn;
       document.getElementById('chHighlights').innerHTML = list.map((item, i) => `
         <div class="deck-card tilt-25d bg-[#E8E8EA]/80 border border-black/[0.08] rounded-xl p-3.5" style="animation-delay:${i * 95}ms">
