@@ -2979,5 +2979,37 @@ AI Forex Agent-д бүртгүүлсэн и-мэйл: </pre>
     renderArchive();
     renderAvaSteps();
   </script>
+  <script>
+    // ===== Story reel autoplay: plays while the story section is on screen =====
+    (function () {
+      var story = document.getElementById('story');
+      var btn = document.getElementById('btnReelPlay');
+      if (!story || !btn || typeof toggleStoryReel !== 'function') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var userPaused = false;      // the visitor pressed pause or picked a chapter
+      var autoStarted = false;     // playing because of autoplay
+      // Manual play/pause on the button
+      btn.addEventListener('click', function () {
+        userPaused = !storyReelPlaying; // after toggle: playing -> paused by user
+        autoStarted = false;
+      });
+      // Picking a chapter by hand stops the reel on that chapter
+      var tabs = document.getElementById('timelineTabs');
+      if (tabs) tabs.addEventListener('click', function () {
+        if (storyReelPlaying) { toggleStoryReel(); }
+        userPaused = true; autoStarted = false;
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (!storyReelPlaying && !userPaused) { toggleStoryReel(); autoStarted = true; }
+          } else if (storyReelPlaying && autoStarted) {
+            toggleStoryReel(); // pause while off screen, resume when back
+          }
+        });
+      }, { threshold: 0.35 });
+      io.observe(story);
+    })();
+  </script>
 </body>
 </html>
