@@ -503,6 +503,39 @@
       border-radius: 12px;
       padding: 18px;
     }
+    /* ===== AI TRADING SYSTEM SECTION ===== */
+    .ai-section { background: radial-gradient(120% 90% at 85% 0%, #2A1A33 0%, #111216 55%, #0B0C10 100%); }
+    .ai-grid-bg { position:absolute; inset:0; opacity:.18; pointer-events:none;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: radial-gradient(80% 70% at 50% 40%, #000 40%, transparent 100%); }
+    .ai-glow { position:absolute; width:520px; height:520px; right:-140px; top:-160px; border-radius:50%;
+      background: radial-gradient(circle, rgba(155,74,151,.45), transparent 65%); filter: blur(20px); pointer-events:none; }
+    .ai-gradient-text { background: linear-gradient(90deg, #C99BC6, #5FD3E6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .ai-terminal { background: rgba(10,11,16,.75); border:1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px -30px rgba(155,74,151,.55); }
+    .ai-fibo { stroke:#C99BC6; stroke-width:1; stroke-dasharray:5 6; opacity:.45; }
+    .ai-fibo-label { fill:#C99BC6; font-size:10px; font-family:inherit; letter-spacing:.08em; opacity:.8; }
+    #aiTrend.ai-draw { transition: stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1); stroke-dashoffset: 0 !important; }
+    .ai-tag { position:absolute; padding:5px 10px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.1em;
+      text-transform:uppercase; background:rgba(17,18,22,.85); border:1px solid rgba(255,255,255,.15); backdrop-filter: blur(6px);
+      animation: aiFloat 5s ease-in-out infinite; white-space:nowrap; font-family: "SF Mono", "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .ai-tag-delay { animation-delay: -1.7s; }
+    .ai-tag-delay2 { animation-delay: -3.3s; }
+    @keyframes aiFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .ai-live-dot { width:7px; height:7px; border-radius:50%; background:#2BB673; box-shadow:0 0 0 0 rgba(43,182,115,.7); animation: aiPulse 1.8s infinite; }
+    @keyframes aiPulse { 0% { box-shadow:0 0 0 0 rgba(43,182,115,.7);} 70% { box-shadow:0 0 0 8px rgba(43,182,115,0);} 100% { box-shadow:0 0 0 0 rgba(43,182,115,0);} }
+    .ai-roadmap { list-style:none; margin:0; padding:0 0 0 22px; border-left:1px dashed rgba(255,255,255,.2); }
+    .ai-phase { position:relative; padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); }
+    .ai-phase-active { background:rgba(155,74,151,.14); border-color:rgba(201,155,198,.45); }
+    .ai-phase-dot { position:absolute; left:-29px; top:24px; width:13px; height:13px; border-radius:50%; background:#111216; border:2px solid #C99BC6; }
+    .ai-phase-active .ai-phase-dot { background:#2BB673; border-color:#2BB673; box-shadow:0 0 12px rgba(43,182,115,.8); }
+    .ai-phase-dot-future { border-color:#5FD3E6; border-style:dashed; }
+    .ai-card { padding:20px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .ai-card:hover { transform: translateY(-4px); border-color: rgba(201,155,198,.6); background: rgba(155,74,151,.12); }
+    .ai-card-num { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Consolas, monospace; font-size:11px; font-weight:700; letter-spacing:.12em; color:#5FD3E6; }
+    .ai-card-title { margin-top:10px; font-size:14px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .ai-card-desc { margin-top:6px; font-size:13px; line-height:1.6; color:rgba(255,255,255,.65); }
+    @media (prefers-reduced-motion: reduce) { .ai-tag, .ai-live-dot { animation:none; } }
   </style>
 </head>
 <body class="min-h-screen selection:bg-[#9B4A97] selection:text-white">
@@ -519,6 +552,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-[11px] font-semibold tracking-[0.09em] uppercase text-[#111216]/80">
         <a href="#story" class="hover:text-[#111216] transition-colors" data-i18n="navStory">ТҮҮХ (2006–2026)</a>
+        <a href="#ai-system" class="hover:text-[#111216] transition-colors" data-i18n="navAi">AI SYSTEM</a>
         <a href="#pillars" class="hover:text-[#111216] transition-colors" data-i18n="navPillars">КЛУБИЙН САМБАР</a>
         <a href="#archive" class="hover:text-[#111216] transition-colors">ВИДЕО АРХИВ</a>
         <a href="#avatrade" class="hover:text-[#9B4A97] text-[#9B4A97] font-bold transition-colors">AVATRADE ЗААВАР</a>
@@ -642,7 +676,7 @@
       </div>
 
       <!-- Interactive 5-Panel Cinema Storyboard Sheet (SC-01 .. SC-05) -->
-      <div id="timelineTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+      <div id="timelineTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
         <!-- Populated by JS as 16:9 Storyboard Panels -->
       </div>
 
@@ -710,6 +744,216 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== AI TRADING SYSTEM (2022 → FUTURE) ==================== -->
+  <section id="ai-system" class="ai-section border-t border-black/[0.08] py-16 sm:py-24 text-white relative overflow-hidden">
+    <div class="ai-grid-bg" aria-hidden="true"></div>
+    <div class="ai-glow" aria-hidden="true"></div>
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 relative">
+
+      <!-- Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 sm:mb-14">
+        <div class="lg:col-span-7">
+          <div class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#C99BC6] font-semibold mb-2">
+            AI / <span data-i18n="aiTag">AI ТРЕЙДИНГ СИСТЕМ • 2022 → ИРЭЭДҮЙ</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-[-0.03em] uppercase leading-[1.02]" data-i18n="aiTitle">
+            МОНГОЛЫН ХАМГИЙН АНХНЫ <span class="ai-gradient-text">AI TRADING SYSTEM</span>.
+          </h2>
+        </div>
+        <div class="lg:col-span-5 flex items-end">
+          <p class="text-sm sm:text-[15px] text-white/70 leading-relaxed" data-i18n="aiIntro">
+            2006 оноос хуримтлуулсан зах зээлийн туршлагаа 2022 онд хиймэл оюун ухаантай нэгтгэж, Монголд анх удаа өөрийн AI арилжааны системийг бүтээж эхэлсэн. Зорилго нь энгийн: хүний сахилга бат + машины нарийвчлал.
+          </p>
+        </div>
+      </div>
+
+      <!-- Terminal + Roadmap -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+        <!-- Live engine terminal (illustration) -->
+        <div class="lg:col-span-7 ai-terminal rounded-2xl overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/10 bg-white/[0.03]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EC1D24]/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F5B841]/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#2BB673]/80"></span>
+              <span class="ml-3 text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-[0.12em] text-white/60">FXMN · AI ENGINE</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-[0.1em] text-[#2BB673]">
+              <span class="ai-live-dot"></span> LIVE SCAN
+            </div>
+          </div>
+
+          <div class="relative flex-1 min-h-[260px] sm:min-h-[320px]">
+            <svg id="aiChart" class="absolute inset-0 w-full h-full" viewBox="0 0 640 320" preserveAspectRatio="none" role="img" aria-label="AI chart illustration">
+              <!-- fibo zones -->
+              <rect x="0" y="96" width="640" height="34" fill="#9B4A97" opacity="0.14"></rect>
+              <line x1="0" x2="640" y1="58" y2="58" class="ai-fibo"></line>
+              <line x1="0" x2="640" y1="96" y2="96" class="ai-fibo"></line>
+              <line x1="0" x2="640" y1="130" y2="130" class="ai-fibo"></line>
+              <line x1="0" x2="640" y1="250" y2="250" class="ai-fibo"></line>
+              <text x="632" y="53" text-anchor="end" class="ai-fibo-label">TARGET 100%</text>
+              <text x="632" y="91" text-anchor="end" class="ai-fibo-label">61.8%</text>
+              <text x="632" y="145" text-anchor="end" class="ai-fibo-label">50.0%</text>
+              <text x="632" y="265" text-anchor="end" class="ai-fibo-label">0%</text>
+              <g id="aiCandles"></g>
+              <polyline id="aiTrend" fill="none" stroke="url(#aiLineGrad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+              <defs>
+                <linearGradient id="aiLineGrad" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#9B4A97"></stop>
+                  <stop offset="1" stop-color="#5FD3E6"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- floating signal tags -->
+            <div class="ai-tag" style="left:6%; top:8%;">
+              <span class="text-[#5FD3E6]">●</span> PATTERN DETECTED
+            </div>
+            <div class="ai-tag ai-tag-delay" style="right:5%; top:44%;">
+              <span class="text-[#C99BC6]">◆</span> FIBO ZONE 61.8%
+            </div>
+            <div class="ai-tag ai-tag-delay2" style="left:40%; bottom:7%;">
+              <span class="text-[#2BB673]">▲</span> SL / TP AUTO
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 border-t border-white/10 text-center font-mono-tech">
+            <div class="py-3 border-r border-white/10">
+              <div class="text-[9px] uppercase tracking-[0.12em] text-white/45">TIMEFRAMES</div>
+              <div class="text-xs sm:text-sm font-bold">M5 → D1</div>
+            </div>
+            <div class="py-3 border-r border-white/10">
+              <div class="text-[9px] uppercase tracking-[0.12em] text-white/45">MARKETS</div>
+              <div class="text-xs sm:text-sm font-bold">FX · GOLD</div>
+            </div>
+            <div class="py-3">
+              <div class="text-[9px] uppercase tracking-[0.12em] text-white/45">PLATFORM</div>
+              <div class="text-xs sm:text-sm font-bold">MT5 · TELEGRAM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roadmap 2022 → Future -->
+        <div class="lg:col-span-5 flex flex-col">
+          <ol class="ai-roadmap flex-1 flex flex-col justify-between gap-5">
+            <li class="ai-phase">
+              <div class="ai-phase-dot"></div>
+              <div class="flex items-baseline gap-3">
+                <span class="text-2xl sm:text-3xl font-extrabold font-mono-tech tracking-[-0.04em]">2022</span>
+                <span class="text-[10px] font-mono-tech uppercase tracking-[0.12em] text-[#C99BC6] font-bold" data-i18n="aiPh1Tag">ЭХЛЭЛ</span>
+              </div>
+              <h3 class="mt-1 text-base sm:text-lg font-bold" data-i18n="aiPh1Title">Судалгаа ба өгөгдөл</h3>
+              <p class="mt-1 text-sm text-white/65 leading-relaxed" data-i18n="aiPh1Desc">Олон жилийн ханшийн өгөгдөл, клубийн арилжааны тэмдэглэлээс давтагддаг хэв маяг болон Фибоначчийн харьцааг системтэйгээр судалж эхэлсэн.</p>
+            </li>
+            <li class="ai-phase ai-phase-active">
+              <div class="ai-phase-dot"></div>
+              <div class="flex items-baseline gap-3">
+                <span class="text-2xl sm:text-3xl font-extrabold font-mono-tech tracking-[-0.04em]" data-i18n="aiPh2Year">ӨНӨӨДӨР</span>
+                <span class="text-[10px] font-mono-tech uppercase tracking-[0.12em] text-[#2BB673] font-bold" data-i18n="aiPh2Tag">АЖИЛЛАЖ БАЙНА</span>
+              </div>
+              <h3 class="mt-1 text-base sm:text-lg font-bold" data-i18n="aiPh2Title">Бодит зах зээл дээр ажиллаж буй систем</h3>
+              <p class="mt-1 text-sm text-white/65 leading-relaxed" data-i18n="aiPh2Desc">MT5 дээр ажилладаг AI индикаторууд, олон дүрмийн зөвшилцлөөр гарах дохио, автомат SL/TP түвшин, шууд сэрэмжлүүлэг.</p>
+            </li>
+            <li class="ai-phase">
+              <div class="ai-phase-dot ai-phase-dot-future"></div>
+              <div class="flex items-baseline gap-3">
+                <span class="text-2xl sm:text-3xl font-extrabold font-mono-tech tracking-[-0.04em] ai-gradient-text" data-i18n="aiPh3Year">ИРЭЭДҮЙ</span>
+                <span class="text-[10px] font-mono-tech uppercase tracking-[0.12em] text-[#5FD3E6] font-bold" data-i18n="aiPh3Tag">ДАРААГИЙН АЛХАМ</span>
+              </div>
+              <h3 class="mt-1 text-base sm:text-lg font-bold" data-i18n="aiPh3Title">Монгол хэлтэй AI арилжааны туслах</h3>
+              <p class="mt-1 text-sm text-white/65 leading-relaxed" data-i18n="aiPh3Desc">Илүү ухаалаг AI агентууд, клубийн гишүүдэд нээлттэй хэрэгслүүд, монгол хэл дээр зах зээлийг тайлбарлах AI туслах.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Engine modules -->
+      <div class="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="ai-card">
+          <div class="ai-card-num">01</div>
+          <h4 class="ai-card-title" data-i18n="aiMod1Title">ХЭВ МАЯГ ТАНИХ</h4>
+          <p class="ai-card-desc" data-i18n="aiMod1Desc">Олон цагийн хүрээ дээр давтагддаг үнийн бүтцийг AI автоматаар илрүүлнэ.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-num">02</div>
+          <h4 class="ai-card-title" data-i18n="aiMod2Title">ФИБОНАЧЧИЙН ЗОРИЛТ</h4>
+          <p class="ai-card-desc" data-i18n="aiMod2Desc">Үнийн хөдөлгөөнөөс 38.2%, 50%, 61.8%-ийн зорилтот бүсүүдийг урьдчилан тооцоолно.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-num">03</div>
+          <h4 class="ai-card-title" data-i18n="aiMod3Title">ЭРСДЭЛИЙН УДИРДЛАГА</h4>
+          <p class="ai-card-desc" data-i18n="aiMod3Desc">Дохио бүрт зогсоох (SL) болон ашиг авах (TP) түвшинг автоматаар санал болгоно.</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-num">04</div>
+          <h4 class="ai-card-title" data-i18n="aiMod4Title">ШУУД СЭРЭМЖЛҮҮЛЭГ</h4>
+          <p class="ai-card-desc" data-i18n="aiMod4Desc">Үнэ чухал бүсэд хүрэх үед MT5 болон Telegram-аар шууд мэдэгдэнэ.</p>
+        </div>
+      </div>
+
+      <!-- Principle + CTA -->
+      <div class="mt-10 sm:mt-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pt-8 border-t border-white/10">
+        <div class="max-w-2xl">
+          <p class="text-base sm:text-xl font-semibold italic text-white/90 leading-snug" data-i18n="aiPrinciple">“AI шийдвэрийг таны өмнөөс гаргадаггүй — илүү зөв шийдвэр гаргахад тань тусалдаг.”</p>
+          <p class="mt-2 text-[11px] text-white/45 leading-relaxed" data-i18n="aiNote">Анхааруулга: AI систем нь ирээдүйн ашгийг баталгаажуулахгүй. Валютын арилжаа өндөр эрсдэлтэй.</p>
+        </div>
+        <button onclick="openModal('join')" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#111216] hover:bg-[#C99BC6] transition-colors text-[11px] font-mono-tech font-bold uppercase tracking-[0.1em]" data-i18n="aiCta">
+          AI СИСТЕМИЙН МЭДЭЭ АВАХ →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // AI section: deterministic illustrative candles (not real market data)
+    (function () {
+      var svg = document.getElementById('aiChart');
+      if (!svg) return;
+      var g = document.getElementById('aiCandles');
+      var seed = 7;
+      function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      var n = 34, w = 640 / n, price = 250, pts = [];
+      for (var i = 0; i < n; i++) {
+        var t = i / (n - 1);
+        // impulse up, pullback into 61.8% zone, continuation toward target
+        var target = t < 0.45 ? 250 - t / 0.45 * 175 : t < 0.7 ? 75 + (t - 0.45) / 0.25 * 40 : 115 - (t - 0.7) / 0.3 * 52;
+        var open = price;
+        var close = target + (rnd() - 0.5) * 22;
+        var high = Math.min(open, close) - rnd() * 12;
+        var low = Math.max(open, close) + rnd() * 12;
+        var x = i * w + w / 2, up = close < open;
+        var col = up ? '#2BB673' : '#EC1D24';
+        var wick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        wick.setAttribute('x1', x); wick.setAttribute('x2', x);
+        wick.setAttribute('y1', high); wick.setAttribute('y2', low);
+        wick.setAttribute('stroke', col); wick.setAttribute('stroke-width', '1.2'); wick.setAttribute('opacity', '0.75');
+        var body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        body.setAttribute('x', x - w * 0.3); body.setAttribute('width', w * 0.6);
+        body.setAttribute('y', Math.min(open, close)); body.setAttribute('height', Math.max(2, Math.abs(close - open)));
+        body.setAttribute('fill', col); body.setAttribute('opacity', '0.85'); body.setAttribute('rx', '1');
+        g.appendChild(wick); g.appendChild(body);
+        pts.push(x.toFixed(1) + ',' + close.toFixed(1));
+        price = close;
+      }
+      var line = document.getElementById('aiTrend');
+      line.setAttribute('points', pts.join(' '));
+      var len = 0;
+      try { len = line.getTotalLength(); } catch (e) {}
+      if (len && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { line.classList.add('ai-draw'); io.disconnect(); }
+          });
+        }, { threshold: 0.3 });
+        io.observe(svg);
+      }
+    })();
+  </script>
+
 
   <!-- ==================== SECTION 3: SUNLIT 3D PERSPECTIVE CLUB BOARD ==================== -->
   <section id="pillars" class="sunlight-stage border-t border-black/[0.08] py-16 sm:py-24 overflow-hidden">
@@ -1302,6 +1546,28 @@
           { k: 'STANDARD', v: 'Institutional liquidity & risk methodology' },
           { k: 'FUTURE', v: 'Launchpad for Mongolia’s next-gen traders' }
         ]
+      },
+      {
+        num: '06',
+        year: '2022—∞',
+        eraMn: 'AI TRADING SYSTEM',
+        eraEn: 'AI TRADING SYSTEM',
+        titleMn: 'Монголын хамгийн анхны AI trading system',
+        titleEn: 'Mongolia’s First AI Trading System',
+        bodyMn: '2022 оноос эхлэн клуб олон жилийн арилжааны туршлагаа хиймэл оюун ухаантай нэгтгэж, Монголд анх удаа өөрийн AI арилжааны системийг бүтээж эхэлсэн. Хэв маяг таних, Фибоначчийн зорилтот бүс, автомат эрсдэлийн удирдлага, шууд сэрэмжлүүлэг — хүний сахилга бат ба машины нарийвчлалыг хослуулсан шинэ эрин эндээс эхэлж, ирээдүй рүү үргэлжилж байна.',
+        bodyEn: 'Starting in 2022, the club began fusing its years of trading experience with artificial intelligence, building Mongolia’s first in-house AI trading system. Pattern recognition, Fibonacci target zones, automatic risk management and real-time alerts — a new era combining human discipline with machine precision, continuing into the future.',
+        quoteMn: '“AI шийдвэрийг таны өмнөөс гаргадаггүй — илүү зөв шийдвэр гаргахад тань тусалдаг.”',
+        quoteEn: '“AI doesn’t make decisions for you — it helps you make better ones.”',
+        highlightsMn: [
+          { k: '2022', v: 'AI системийн судалгаа, хөгжүүлэлт эхлэв' },
+          { k: 'ӨНӨӨДӨР', v: 'MT5 дээр ажиллаж буй AI индикатор ба дохио' },
+          { k: 'ИРЭЭДҮЙ', v: 'Монгол хэлтэй AI арилжааны туслах' }
+        ],
+        highlightsEn: [
+          { k: '2022', v: 'AI system research & development begins' },
+          { k: 'TODAY', v: 'AI indicators and signals live on MT5' },
+          { k: 'FUTURE', v: 'A Mongolian-language AI trading assistant' }
+        ]
       }
     ];
 
@@ -1372,6 +1638,32 @@
         navJoin: 'ГИШҮҮНЧЛЭЛ',
         navMember: 'КЛУБТ ЭЛСЭХ',
         navContact: '[ ХОЛБОГДОХ ]',
+        navAi: 'AI SYSTEM',
+        aiTag: 'AI ТРЕЙДИНГ СИСТЕМ • 2022 → ИРЭЭДҮЙ',
+        aiTitle: 'МОНГОЛЫН ХАМГИЙН АНХНЫ <span class="ai-gradient-text">AI TRADING SYSTEM</span>.',
+        aiIntro: '2006 оноос хуримтлуулсан зах зээлийн туршлагаа 2022 онд хиймэл оюун ухаантай нэгтгэж, Монголд анх удаа өөрийн AI арилжааны системийг бүтээж эхэлсэн. Зорилго нь энгийн: хүний сахилга бат + машины нарийвчлал.',
+        aiPh1Tag: 'ЭХЛЭЛ',
+        aiPh1Title: 'Судалгаа ба өгөгдөл',
+        aiPh1Desc: 'Олон жилийн ханшийн өгөгдөл, клубийн арилжааны тэмдэглэлээс давтагддаг хэв маяг болон Фибоначчийн харьцааг системтэйгээр судалж эхэлсэн.',
+        aiPh2Year: 'ӨНӨӨДӨР',
+        aiPh2Tag: 'АЖИЛЛАЖ БАЙНА',
+        aiPh2Title: 'Бодит зах зээл дээр ажиллаж буй систем',
+        aiPh2Desc: 'MT5 дээр ажилладаг AI индикаторууд, олон дүрмийн зөвшилцлөөр гарах дохио, автомат SL/TP түвшин, шууд сэрэмжлүүлэг.',
+        aiPh3Year: 'ИРЭЭДҮЙ',
+        aiPh3Tag: 'ДАРААГИЙН АЛХАМ',
+        aiPh3Title: 'Монгол хэлтэй AI арилжааны туслах',
+        aiPh3Desc: 'Илүү ухаалаг AI агентууд, клубийн гишүүдэд нээлттэй хэрэгслүүд, монгол хэл дээр зах зээлийг тайлбарлах AI туслах.',
+        aiMod1Title: 'ХЭВ МАЯГ ТАНИХ',
+        aiMod1Desc: 'Олон цагийн хүрээ дээр давтагддаг үнийн бүтцийг AI автоматаар илрүүлнэ.',
+        aiMod2Title: 'ФИБОНАЧЧИЙН ЗОРИЛТ',
+        aiMod2Desc: 'Үнийн хөдөлгөөнөөс 38.2%, 50%, 61.8%-ийн зорилтот бүсүүдийг урьдчилан тооцоолно.',
+        aiMod3Title: 'ЭРСДЭЛИЙН УДИРДЛАГА',
+        aiMod3Desc: 'Дохио бүрт зогсоох (SL) болон ашиг авах (TP) түвшинг автоматаар санал болгоно.',
+        aiMod4Title: 'ШУУД СЭРЭМЖЛҮҮЛЭГ',
+        aiMod4Desc: 'Үнэ чухал бүсэд хүрэх үед MT5 болон Telegram-аар шууд мэдэгдэнэ.',
+        aiPrinciple: '“AI шийдвэрийг таны өмнөөс гаргадаггүй — илүү зөв шийдвэр гаргахад тань тусалдаг.”',
+        aiNote: 'Анхааруулга: AI систем нь ирээдүйн ашгийг баталгаажуулахгүй. Валютын арилжаа өндөр эрсдэлтэй.',
+        aiCta: 'AI СИСТЕМИЙН МЭДЭЭ АВАХ →',
         heroTitle: 'МОНГОЛЫН АНХНЫ ФОРЕКС КЛУБ — 2006 ОНООС ХОЙШ.',
         heroMeta: 'EST. 2006 • 20 ЖИЛИЙН ТҮҮХТЭЙ НЭГДЭЛ',
         heroSubtitle: '2006 онд Монголд анх удаа олон улсын валютын зах зээлийн мэдлэг, арилжааны соёлыг түгээхээр үүсгэн байгуулагдсан түүхт клуб. Хорин жилийн туршлага, сахилга бат, бодит шинжилгээ.',
@@ -1435,6 +1727,32 @@
         navJoin: 'MEMBERSHIP',
         navMember: 'JOIN CLUB',
         navContact: '[ GET IN TOUCH ]',
+        navAi: 'AI SYSTEM',
+        aiTag: 'AI TRADING SYSTEM • 2022 → FUTURE',
+        aiTitle: 'MONGOLIA’S FIRST <span class="ai-gradient-text">AI TRADING SYSTEM</span>.',
+        aiIntro: 'In 2022 we began fusing the market experience gathered since 2006 with artificial intelligence, building Mongolia’s first in-house AI trading system. The idea is simple: human discipline + machine precision.',
+        aiPh1Tag: 'ORIGIN',
+        aiPh1Title: 'Research & Data',
+        aiPh1Desc: 'Systematic study of years of price data and club trade journals to map recurring patterns and Fibonacci relationships.',
+        aiPh2Year: 'TODAY',
+        aiPh2Tag: 'LIVE',
+        aiPh2Title: 'A system running on real markets',
+        aiPh2Desc: 'AI indicators on MT5, multi-rule consensus signals, automatic SL/TP levels, and real-time alerts.',
+        aiPh3Year: 'FUTURE',
+        aiPh3Tag: 'NEXT STEP',
+        aiPh3Title: 'A Mongolian-language AI trading assistant',
+        aiPh3Desc: 'Smarter AI agents, tools opened to club members, and an assistant that explains the market in Mongolian.',
+        aiMod1Title: 'PATTERN RECOGNITION',
+        aiMod1Desc: 'AI automatically detects recurring price structures across multiple timeframes.',
+        aiMod2Title: 'FIBONACCI TARGETS',
+        aiMod2Desc: 'Projects 38.2%, 50% and 61.8% target zones from each price swing in advance.',
+        aiMod3Title: 'RISK MANAGEMENT',
+        aiMod3Desc: 'Suggests stop-loss (SL) and take-profit (TP) levels for every signal automatically.',
+        aiMod4Title: 'REAL-TIME ALERTS',
+        aiMod4Desc: 'Instant notifications on MT5 and Telegram when price reaches a key zone.',
+        aiPrinciple: '“AI doesn’t make decisions for you — it helps you make better ones.”',
+        aiNote: 'Disclaimer: The AI system does not guarantee future profits. Foreign exchange trading carries high risk.',
+        aiCta: 'GET AI SYSTEM UPDATES →',
         heroTitle: 'MONGOLIA’S FIRST FOREX CLUB — SINCE 2006.',
         heroMeta: 'EST. 2006 • 20 YEARS OF TRADING HERITAGE',
         heroSubtitle: 'Founded in 2006 as Mongolia’s very first Forex trading club to bring global currency market literacy, discipline, and honest analysis to Mongolian traders.',
@@ -1534,6 +1852,11 @@
         tc: '00:01:06',
         cam: 'CAM: UB SKYLINE ANAMORPH',
         svg: `<div class="relative w-full h-full overflow-hidden"><img src="assets/storyboard/sc5.jpg" alt="2026 • AI & GOLD ATH" loading="eager" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25"></div><span class="pointer-events-none absolute top-2 left-2.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[9px] font-mono-tech font-bold text-white/95 tracking-wider">2026 • AI & GOLD ATH</span><span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-white/45"></span><span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-white/45"></span><span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-white/45"></span><span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-white/45"></span></div>`
+      },
+      {
+        tc: '00:01:24',
+        cam: 'CAM: AI ENGINE CLOSE-UP',
+        svg: `<div class="relative w-full h-full overflow-hidden"><img src="assets/storyboard/sc6.jpg" alt="2027 • AI TRADING SYSTEM" loading="eager" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25"></div><span class="pointer-events-none absolute top-2 left-2.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[9px] font-mono-tech font-bold text-white/95 tracking-wider">2027 • AI TRADING SYSTEM</span><span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-white/45"></span><span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-white/45"></span><span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-white/45"></span><span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-white/45"></span></div>`
       }
     ];
 
@@ -1566,8 +1889,8 @@
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-sm font-extrabold font-mono-tech">${ch.year}</span>
-                  <span class="text-[9px] font-mono-tech uppercase tracking-wider truncate ${isActive ? 'text-[#38E8FF]' : 'text-[#9B4A97]'}">
+                  <span class="text-sm font-extrabold font-mono-tech whitespace-nowrap shrink-0">${ch.year}</span>
+                  <span class="min-w-0 text-[9px] font-mono-tech uppercase tracking-wider truncate ${isActive ? 'text-[#38E8FF]' : 'text-[#9B4A97]'}">
                     ${currentLang === 'mn' ? ch.eraMn : ch.eraEn}
                   </span>
                 </div>
