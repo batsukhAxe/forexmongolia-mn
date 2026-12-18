@@ -550,7 +550,7 @@
     .agent-tip { margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(58,120,184,.1); border:1px solid rgba(58,120,184,.2); font-size:11.5px; line-height:1.5; color:rgba(17,18,22,.85); }
     .agent-link { margin-top:auto; padding-top:12px; font-family:"SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace; font-size:10.5px; font-weight:700; color:#0084D1; word-break:break-all; }
     .agent-link:hover { color:#9B4A97; }
-    .agent-contact { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; font-size:11px; font-weight:700; background:#111216; color:#fff; transition: background .2s; }
+    .agent-contact { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:999px; font-size:13px; font-weight:800; background:#111216; color:#fff; transition: background .2s; }
     .agent-contact:hover { background:#9B4A97; }
     /* mini screen mockups */
     .mk-browser { display:flex; align-items:center; gap:4px; padding:5px 8px; border-radius:8px 8px 0 0; background:#fff; border:1px solid rgba(0,0,0,.08); border-bottom:none; }
@@ -595,6 +595,41 @@
     @keyframes heroAgentGlow { 0%,100% { box-shadow: 0 14px 36px -12px rgba(155,74,151,.75), inset 0 0 0 1px rgba(255,255,255,.12); }
       50% { box-shadow: 0 14px 44px -8px rgba(95,211,230,.6), inset 0 0 0 1px rgba(255,255,255,.18); } }
     @media (prefers-reduced-motion: reduce) { .hero-agent-cta { animation:none; } }
+    /* ===== AGENT GUIDE v2 (detailed) ===== */
+    .agent-warning { display:flex; gap:14px; align-items:flex-start; padding:18px 20px; border-radius:16px;
+      background: linear-gradient(100deg,#FFF4E0,#FFE9EC); border:2px solid #E0673A; color:#5A1E0E; box-shadow:0 10px 30px -18px rgba(224,103,58,.8); }
+    .agent-warning-icon { flex-shrink:0; width:40px; height:40px; border-radius:50%; background:#E0673A; color:#fff; font-size:22px; font-weight:900;
+      display:flex; align-items:center; justify-content:center; animation: warnPulse 2s ease-in-out infinite; }
+    @keyframes warnPulse { 0%,100% { box-shadow:0 0 0 0 rgba(224,103,58,.5);} 50% { box-shadow:0 0 0 8px rgba(224,103,58,0);} }
+    .agent-prep { display:block; padding:12px 14px; border-radius:12px; background:#F7F7F9; border:1px solid rgba(0,0,0,.08); font-size:12.5px; line-height:1.4; color:#111216; }
+    .agent-prep span { display:block; font-size:20px; margin-bottom:4px; }
+    .agent-row { display:grid; grid-template-columns: 1fr; gap:0; border-radius:20px; overflow:hidden; background:#F7F7F9; border:1px solid rgba(0,0,0,.1); }
+    @media (min-width:1024px) { .agent-row { grid-template-columns: 380px 1fr; } }
+    .agent-row-final { border:2px solid rgba(155,74,151,.55); }
+    .agent-row-shot { position:relative; background: linear-gradient(160deg,#EEF1F6,#DDE3EC); padding:18px; display:flex; flex-direction:column; justify-content:center; }
+    .agent-row-shot .agent-shot { border-radius:12px; border:1px solid rgba(0,0,0,.08); box-shadow:0 12px 30px -18px rgba(0,0,0,.5); }
+    .agent-step-no { font-family:"SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace; font-size:44px; font-weight:900; line-height:1; color:#9B4A97; opacity:.9; margin-bottom:10px; }
+    .agent-row-body { padding:22px 22px 24px; }
+    @media (min-width:640px) { .agent-row-body { padding:28px 32px 30px; } }
+    .agent-h { margin-top:4px; font-size:20px; font-weight:800; letter-spacing:-.01em; color:#111216; }
+    .agent-lead { margin-top:6px; font-size:14px; line-height:1.6; color:rgba(17,18,22,.7); }
+    .agent-go { display:inline-flex; margin-top:14px; padding:13px 22px; border-radius:999px; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .agent-go-dark { background:#111216; color:#fff; transition: background .2s; } .agent-go-dark:hover { background:#9B4A97; }
+    .agent-must { margin-top:10px; padding:9px 12px; border-radius:10px; background:#FFF1EC; border:1px solid #E0673A; color:#7A2A12; font-size:12.5px; font-weight:600; line-height:1.5; }
+    .agent-must code { background:#fff; border:1px solid rgba(224,103,58,.4); border-radius:5px; padding:0 5px; font-size:12px; color:#111216; }
+    .agent-sub { margin-top:14px; padding-left:0; list-style:none; counter-reset: sub; display:flex; flex-direction:column; gap:9px; }
+    .agent-sub > li { counter-increment: sub; position:relative; padding-left:34px; font-size:14px; line-height:1.6; color:rgba(17,18,22,.85); }
+    .agent-sub > li::before { content: counter(sub); position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:#111216; color:#fff;
+      font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .agent-sub ul { margin-top:6px; padding-left:18px; list-style:disc; display:flex; flex-direction:column; gap:4px; }
+    .agent-template { position:relative; margin-top:12px; border-radius:12px; background:#111216; color:#E9E9EE; }
+    .agent-template pre { margin:0; padding:14px 16px; padding-right:96px; font-size:12.5px; line-height:1.7; white-space:pre-wrap; font-family:"SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace; }
+    .agent-copy { position:absolute; top:10px; right:10px; padding:6px 10px; border-radius:8px; background:#9B4A97; color:#fff; font-size:11.5px; font-weight:700; }
+    .agent-copy:hover { background:#B25AAE; }
+    .agent-faq { padding:14px 16px; border-radius:12px; background:#F7F7F9; border:1px solid rgba(0,0,0,.08); }
+    .agent-faq summary { cursor:pointer; font-size:14px; font-weight:700; color:#111216; }
+    .agent-faq p { margin-top:8px; font-size:13px; line-height:1.6; color:rgba(17,18,22,.75); }
+    @media (prefers-reduced-motion: reduce) { .agent-warning-icon { animation:none; } }
   </style>
 </head>
 <body class="min-h-screen selection:bg-[#9B4A97] selection:text-white">
@@ -1029,129 +1064,214 @@
 
   <!-- ==================== AI AGENT ACCESS GUIDE ==================== -->
   <section id="agent" class="bg-[#E8E8EA] border-t border-black/[0.08] py-16 sm:py-24">
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
 
       <!-- Header -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 sm:mb-12 items-end">
-        <div class="lg:col-span-7">
-          <div class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#9B4A97] font-bold mb-2">
-            AGENT / AI АГЕНТЫН ЭРХ • ҮНЭГҮЙ
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111216] leading-tight">
-            AI АГЕНТЫН ЭРХИЙГ ҮНЭГҮЙ АВАХ 5 АЛХАМ.
-          </h2>
-          <p class="mt-3 text-sm text-[#111216]/70 max-w-2xl leading-relaxed">
-            Доорх холбоосуудаар AvaTrade болон AI Forex Agent дээр бүртгүүлээд, дансны дугаараа клубт илгээж шалгуулна. Зөв бүртгүүлсэн бол <strong>агентын эрхийг үнэгүй</strong> нээж өгнө.
-          </p>
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#9B4A97] font-bold mb-2">
+          AGENT / AI АГЕНТЫН ЭРХ • ҮНЭГҮЙ
         </div>
-        <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
-          <a href="https://www.avatrade.com/?tag=216425" target="_blank" rel="noopener noreferrer" class="btn-plum px-6 py-3 rounded-full text-[11px] font-bold uppercase tracking-[0.1em]">
-            1. AVATRADE БҮРТГҮҮЛЭХ →
-          </a>
-          <a href="https://aiforexagent.com/business/login?ref=TAB-9829FF70" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-[#111216] hover:bg-[#9B4A97] text-white text-[11px] font-bold uppercase tracking-[0.1em] transition-colors">
-            2. AI AGENT БҮРТГҮҮЛЭХ →
-          </a>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.03em] uppercase text-[#111216] leading-tight">
+          AI АГЕНТЫН ЭРХИЙГ ҮНЭГҮЙ АВАХ — АЛХАМ АЛХМААР ЗААВАР.
+        </h2>
+        <p class="mt-4 text-sm sm:text-[15px] text-[#111216]/75 leading-relaxed">
+          Та өмнө нь хэзээ ч арилжаа хийж, бүртгүүлж үзээгүй байсан ч болно. Доорх 5 алхмыг <strong>дарааллаар нь</strong>, яг бичсэнээр нь хийвэл <strong>199$ хүртэл үнэтэй AI агентын эрхийг үнэгүй</strong> авна. Нийт 20–30 минут, баталгаажуулалтад 1–2 хоног зарцуулна.
+        </p>
+      </div>
+
+      <!-- BIG WARNING -->
+      <div class="agent-warning mt-8 sm:mt-10">
+        <div class="agent-warning-icon">⚠</div>
+        <div>
+          <div class="text-base sm:text-lg font-black uppercase tracking-[0.02em]">Заавал энэ хуудсан дээрх ЛИНКЭЭР дарж орж бүртгүүлнэ!</div>
+          <p class="mt-1.5 text-[13px] sm:text-sm leading-relaxed">
+            AvaTrade болон AI Forex Agent-ийн сайтыг <strong>Google-ээс хайж олох</strong>, хаягийг <strong>гараар бичиж орох</strong>, эсвэл <strong>өөр хүний линкээр</strong> бүртгүүлбэл таны данс манай клубт бүртгэгдэхгүй тул <strong>агентын эрх үнэгүй олгогдохгүй</strong>. Зөвхөн доорх нил ягаан болон хар товчнууд дээр дарж орно уу.
+          </p>
         </div>
       </div>
 
+      <!-- What to prepare -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="agent-prep"><span>📧</span>Өдөр бүр ашигладаг <b>и-мэйл</b></div>
+        <div class="agent-prep"><span>📱</span><b>Утасны дугаар</b> (+976)</div>
+        <div class="agent-prep"><span>🪪</span><b>Иргэний үнэмлэх</b> эсвэл <b>гадаад паспорт</b></div>
+        <div class="agent-prep"><span>🏠</span><b>Хаягийн баримт</b> (банкны хуулга г.м.)</div>
+        <div class="agent-prep"><span>💻</span><b>Компьютер</b> эсвэл ухаалаг утас</div>
+      </div>
+
       <!-- Steps -->
-      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 list-none p-0 m-0">
+      <ol class="mt-10 sm:mt-12 space-y-6 list-none p-0 m-0">
 
         <!-- STEP 1 -->
-        <li class="agent-step">
-          <div class="agent-shot">
-            <div class="mk-browser"><span></span><span></span><span></span><em>avatrade.com/?tag=216425</em></div>
-            <div class="mk-body">
-              <div class="mk-tabs"><b>Sign Up</b><i>Login</i></div>
-              <div class="mk-input">✉ Email</div>
-              <div class="mk-input">🔑 Password</div>
-              <div class="mk-input">🌐 Mongolia ▾</div>
-              <div class="mk-btn mk-pulse">Create My Account</div>
+        <li class="agent-row">
+          <div class="agent-row-shot">
+            <div class="agent-step-no">01</div>
+            <div class="agent-shot">
+              <div class="mk-browser"><span></span><span></span><span></span><em>avatrade.com/?tag=216425</em></div>
+              <div class="mk-body">
+                <div class="mk-tabs"><b>Sign Up</b><i>Login</i></div>
+                <div class="mk-input">✉ Email</div>
+                <div class="mk-input">🔑 Password</div>
+                <div class="mk-input">🌐 Mongolia ▾</div>
+                <div class="mk-btn mk-pulse">Create My Account</div>
+              </div>
             </div>
           </div>
-          <div class="agent-step-body">
-            <div class="agent-num">АЛХАМ 01</div>
-            <h3 class="agent-title">AvaTrade дээр бүртгүүлэх</h3>
-            <p class="agent-desc">Заавал <strong>доорх холбоосоор</strong> орж <em>Join AvaTrade</em> дарна. И-мэйл, нууц үг оруулж, улсаа <strong>Mongolia</strong> сонгоод <em>Create My Account</em> дарна.</p>
-            <div class="agent-tip">"Have a partner number?" гэж асуувал <b>216425</b> гэж оруулна.</div>
-            <a href="https://www.avatrade.com/?tag=216425" target="_blank" rel="noopener noreferrer" class="agent-link">avatrade.com/?tag=216425 ↗</a>
+          <div class="agent-row-body">
+            <div class="agent-num">АЛХАМ 01 • 5 МИНУТ</div>
+            <h3 class="agent-h">AvaTrade дээр бүртгэл үүсгэх</h3>
+            <p class="agent-lead">AvaTrade бол олон улсын зохицуулалттай брокер (арилжааны компани). Агент таны AvaTrade данс дээр ажилладаг тул эхлээд энд бүртгүүлнэ.</p>
+            <a href="https://www.avatrade.com/?tag=216425" target="_blank" rel="noopener noreferrer" class="agent-go btn-plum">① AVATRADE-Д БҮРТГҮҮЛЭХ — ЭНД ДАР ↗</a>
+            <div class="agent-must">⚠ Зөвхөн дээрх товчоор орно. Нээгдсэн хуудасны хаягийн мөрөнд <code>tag=216425</code> гэж бичигдсэн байх ёстой.</div>
+            <ol class="agent-sub">
+              <li>Дээрх <b>"AvaTrade-д бүртгүүлэх"</b> товч дээр дарна. AvaTrade-ийн сайт шинэ цонхонд нээгдэнэ.</li>
+              <li>Нүүр хуудсан дээрх улбар шар <b>"Join AvaTrade"</b> товчийг дарна.</li>
+              <li>Гарч ирэх <b>"Sign Up"</b> цонхонд:
+                <ul>
+                  <li><b>Email</b> — өдөр бүр шалгадаг и-мэйл хаягаа бичнэ.</li>
+                  <li><b>Password</b> — шинэ нууц үг зохионо (8-аас дээш тэмдэгт, <b>том үсэг, жижиг үсэг, тоо</b> оролцуулна). Мартахгүйн тулд бичиж аваарай.</li>
+                  <li><b>Country</b> — жагсаалтаас <b>Mongolia</b>-г сонгоно.</li>
+                </ul>
+              </li>
+              <li><b>"Create My Account"</b> товч дээр дарна. Таны бүртгэл үүслээ.</li>
+              <li>Хэрэв <b>"Have a partner number?"</b> гэсэн бичиг харагдвал <b>"Click here"</b> дээр дараад <b>216425</b> гэж бичнэ.</li>
+              <li>И-мэйл хайрцгаа шалгана. AvaTrade-ээс баталгаажуулах захидал ирсэн бол доторх товч дээр нь дарна (Spam хавтсыг ч шалгаарай).</li>
+            </ol>
           </div>
         </li>
 
         <!-- STEP 2 -->
-        <li class="agent-step">
-          <div class="agent-shot">
-            <div class="mk-browser"><span></span><span></span><span></span><em>AvaTrade · My Account</em></div>
-            <div class="mk-body">
-              <div class="mk-row"><div class="mk-id">🪪</div><div class="mk-lines"><i></i><i></i></div><b class="mk-ok">✓</b></div>
-              <div class="mk-row"><div class="mk-id">🏠</div><div class="mk-lines"><i></i><i></i></div><b class="mk-ok">✓</b></div>
-              <div class="mk-acc">MT5 ACCOUNT № <b>12345678</b></div>
+        <li class="agent-row">
+          <div class="agent-row-shot">
+            <div class="agent-step-no">02</div>
+            <div class="agent-shot">
+              <div class="mk-browser"><span></span><span></span><span></span><em>AvaTrade · My Account</em></div>
+              <div class="mk-body">
+                <div class="mk-row"><div class="mk-id">🪪</div><div class="mk-lines"><i></i><i></i></div><b class="mk-ok">✓</b></div>
+                <div class="mk-row"><div class="mk-id">🏠</div><div class="mk-lines"><i></i><i></i></div><b class="mk-ok">✓</b></div>
+                <div class="mk-acc">MT5 ACCOUNT № <b>12345678</b></div>
+              </div>
             </div>
           </div>
-          <div class="agent-step-body">
-            <div class="agent-num">АЛХАМ 02</div>
-            <h3 class="agent-title">Дансаа баталгаажуулах</h3>
-            <p class="agent-desc">Хувийн мэдээллээ бөглөж, <strong>иргэний үнэмлэх</strong> болон <strong>оршин суугаа хаягийн баримт</strong>-аа оруулна. <strong>MT5</strong> бодит данс нээгээд <strong>дансны дугаараа</strong> тэмдэглэж авна.</p>
-            <div class="agent-tip">Баталгаажуулалт ихэвчлэн 1 өдрийн дотор хийгддэг.</div>
+          <div class="agent-row-body">
+            <div class="agent-num">АЛХАМ 02 • 10–15 МИНУТ (+ ШАЛГАЛТ 1–2 ХОНОГ)</div>
+            <h3 class="agent-h">Мэдээллээ бөглөж, дансаа баталгаажуулах</h3>
+            <p class="agent-lead">Хуулийн шаардлагаар AvaTrade таныг хэн болохыг шалгадаг. Үүнийг нэг л удаа хийнэ.</p>
+            <ol class="agent-sub">
+              <li><b>Хувийн мэдээлэл:</b> нэр, овгоо <b>паспорт дээрх шиг латин үсгээр</b> (жишээ: <i>Bat-Erdene</i>), төрсөн огноо, утасны дугаар (+976), гэрийн хаягаа бичнэ.</li>
+              <li><b>Асуулга:</b> арилжааны туршлага, орлогын талаар хэдэн асуулт гарна. Үнэн зөв хариулна — буруу хариулт байдаггүй.</li>
+              <li><b>Баримт оруулах (Upload documents):</b>
+                <ul>
+                  <li><b>Иргэний үнэмлэх</b>-ийн урд, ар талын зураг эсвэл <b>паспорт</b>-ын зурагтай хуудас. Бүх 4 булан харагдаж, бүдэгрээгүй байх ёстой.</li>
+                  <li><b>Хаягийн баримт:</b> таны нэр, хаяг бичигдсэн <b>сүүлийн 3 сарын</b> банкны хуулга эсвэл цахилгаан, интернэтийн төлбөрийн баримт.</li>
+                </ul>
+              </li>
+              <li><b>Данс нээх:</b> платформоос <b>MetaTrader 5 (MT5)</b>-ийг сонгож, <b>Real (бодит)</b> данс нээнэ. Demo (туршилтын) биш шүү!</li>
+              <li><b>Дансны дугаараа хадгалах:</b> MT5 дансны дугаар (8 орчим оронтой тоо) и-мэйлээр болон "My Account" хэсэгт гарна. <b>Бичиж авах эсвэл дэлгэцийн зураг (screenshot) авна</b> — 4-р алхамд хэрэгтэй.</li>
+            </ol>
+            <div class="agent-tip">Баримт тань ихэвчлэн 1–2 хоногийн дотор баталгаажна. Энэ хооронд 3-р алхмыг хийж болно.</div>
           </div>
         </li>
 
         <!-- STEP 3 -->
-        <li class="agent-step">
-          <div class="agent-shot agent-shot-dark">
-            <div class="mk-browser mk-browser-dark"><span></span><span></span><span></span><em>aiforexagent.com</em></div>
-            <div class="mk-body">
-              <div class="mk-title-dark">Member sign in</div>
-              <div class="mk-gmail">G&nbsp; Use a Gmail address</div>
-              <div class="mk-tabs mk-tabs-dark"><i>Sign in</i><b>Create account</b></div>
-              <div class="mk-input mk-input-dark">Email address</div>
-              <div class="mk-btn mk-btn-teal mk-pulse">Create account</div>
+        <li class="agent-row">
+          <div class="agent-row-shot">
+            <div class="agent-step-no">03</div>
+            <div class="agent-shot agent-shot-dark">
+              <div class="mk-browser mk-browser-dark"><span></span><span></span><span></span><em>aiforexagent.com</em></div>
+              <div class="mk-body">
+                <div class="mk-title-dark">Member sign in</div>
+                <div class="mk-gmail">G&nbsp; Use a Gmail address</div>
+                <div class="mk-tabs mk-tabs-dark"><i>Sign in</i><b>Create account</b></div>
+                <div class="mk-input mk-input-dark">Email address</div>
+                <div class="mk-btn mk-btn-teal mk-pulse">Create account</div>
+              </div>
             </div>
           </div>
-          <div class="agent-step-body">
-            <div class="agent-num">АЛХАМ 03</div>
-            <h3 class="agent-title">AI Forex Agent-д бүртгүүлэх</h3>
-            <p class="agent-desc"><strong>Доорх холбоосоор</strong> орж <em>Create account</em> цэсийг сонгоно (эсвэл <em>Use a Gmail address</em>). И-мэйл, нууц үгээ оруулж бүртгэл үүсгэнэ.</p>
-            <div class="agent-tip">Сайт япон хэлээр нээгдвэл дээд хэсгийн хэлний цэснээс <b>English</b> сонгоно.</div>
-            <a href="https://aiforexagent.com/business/login?ref=TAB-9829FF70" target="_blank" rel="noopener noreferrer" class="agent-link">aiforexagent.com · ref TAB-9829FF70 ↗</a>
+          <div class="agent-row-body">
+            <div class="agent-num">АЛХАМ 03 • 3 МИНУТ</div>
+            <h3 class="agent-h">AI Forex Agent-ийн сайтад бүртгүүлэх</h3>
+            <p class="agent-lead">Энэ бол AI агент ажилладаг сайт. Энд бүртгүүлсэн и-мэйл дээр тань агентын эрх нээгдэнэ.</p>
+            <a href="https://aiforexagent.com/business/login?ref=TAB-9829FF70" target="_blank" rel="noopener noreferrer" class="agent-go agent-go-dark">② AI AGENT-Д БҮРТГҮҮЛЭХ — ЭНД ДАР ↗</a>
+            <div class="agent-must">⚠ Зөвхөн дээрх товчоор орно. Хаягийн мөрөнд <code>ref=TAB-9829FF70</code> гэж бичигдсэн байх ёстой.</div>
+            <ol class="agent-sub">
+              <li>Дээрх <b>"AI Agent-д бүртгүүлэх"</b> товч дээр дарна.</li>
+              <li>Сайт <b>япон хэлээр</b> нээгдвэл айх хэрэггүй — дээд хэсгийн <b>"日本語"</b> гэсэн хэлний цэсийг дарж <b>English</b>-ийг сонгоно.</li>
+              <li><b>"Member sign in"</b> хэсэгт <b>"Create account"</b> гэсэн таб дээр дарна. (<i>Sign in</i> биш — энэ нь аль хэдийн бүртгэлтэй хүнд зориулагдсан.)</li>
+              <li>И-мэйл, шинэ нууц үгээ (8+ тэмдэгт) бичээд <b>"Create account"</b> товчийг дарна.<br>
+                <span class="text-[#111216]/60">Эсвэл Gmail хаягтай бол <b>"Use a Gmail address"</b> дээр дарж шууд нэвтэрч болно.</span></li>
+              <li>Ямар и-мэйлээр бүртгүүлснээ <b>бичиж авна</b> — 4-р алхамд хэрэгтэй.</li>
+            </ol>
           </div>
         </li>
 
         <!-- STEP 4 -->
-        <li class="agent-step">
-          <div class="agent-shot">
-            <div class="mk-browser"><span></span><span></span><span></span><em>Messenger</em></div>
-            <div class="mk-body mk-chat">
-              <div class="mk-bubble mk-bubble-me">AvaTrade данс: <b>12345678</b><br>AI Agent и-мэйл: name@gmail.com</div>
-              <div class="mk-bubble">Шалгаж байна… ✅ Зөв бүртгэгдсэн!</div>
+        <li class="agent-row">
+          <div class="agent-row-shot">
+            <div class="agent-step-no">04</div>
+            <div class="agent-shot">
+              <div class="mk-browser"><span></span><span></span><span></span><em>Messenger · AvaTradeMN</em></div>
+              <div class="mk-body mk-chat">
+                <div class="mk-bubble mk-bubble-me">AvaTrade данс: <b>12345678</b><br>AI Agent и-мэйл: name@gmail.com</div>
+                <div class="mk-bubble">Шалгаж байна… ✅ Зөв бүртгэгдсэн!</div>
+              </div>
             </div>
           </div>
-          <div class="agent-step-body">
-            <div class="agent-num">АЛХАМ 04</div>
-            <h3 class="agent-title">Дансны дугаараа илгээж шалгуулах</h3>
-            <p class="agent-desc"><strong>AvaTrade дансны дугаар</strong> болон AI Agent-д бүртгүүлсэн <strong>и-мэйлээ</strong> <strong>AvaTradeMN</strong> Facebook пэйж рүү мессежээр илгээнэ. Админ болон AxeBagsh зөв холбоосоор (IB) бүртгүүлсэн эсэхийг шалгана.</p>
-            <div id="agentContactBtns" class="mt-3 flex flex-wrap gap-2"></div>
+          <div class="agent-row-body">
+            <div class="agent-num">АЛХАМ 04 • 2 МИНУТ</div>
+            <h3 class="agent-h">Дансны дугаараа илгээж шалгуулах</h3>
+            <p class="agent-lead">Таныг манай линкээр зөв бүртгүүлсэн эсэхийг Админ болон AxeBagsh шалгана.</p>
+            <ol class="agent-sub">
+              <li>Доорх <b>"AvaTradeMN пэйж рүү илгээх"</b> товч дээр дарна. Facebook пэйж нээгдэнэ.</li>
+              <li>Пэйжийн <b>"Message" (Мессеж илгээх)</b> товчийг дарна.</li>
+              <li>Доорх загвар мессежийг <b>"Хуулах"</b> товчоор хуулж аваад, өөрийн мэдээллээр нөхөж илгээнэ:</li>
+            </ol>
+            <div class="agent-template">
+              <pre id="agentMsgTemplate">Сайн байна уу? AI агентын эрх авах гэсэн юм.
+Нэр:
+AvaTrade MT5 дансны дугаар:
+AI Forex Agent-д бүртгүүлсэн и-мэйл: </pre>
+              <button type="button" onclick="copyAgentTemplate(this)" class="agent-copy">📋 Хуулах</button>
+            </div>
+            <div id="agentContactBtns" class="mt-4 flex flex-wrap gap-2"></div>
+            <div class="agent-tip">Админ шалгаад хариу бичнэ. Хариу ирэх хүртэл түр хүлээгээрэй.</div>
           </div>
         </li>
 
         <!-- STEP 5 -->
-        <li class="agent-step agent-step-final">
-          <div class="agent-shot agent-shot-dark">
-            <div class="mk-body mk-final">
-              <div class="mk-badge">AI AGENT ACCESS</div>
-              <div class="mk-free">ҮНЭГҮЙ</div>
-              <div class="mk-deposit">Санал болгох доод цэнэглэлт <b>$300+</b></div>
+        <li class="agent-row agent-row-final">
+          <div class="agent-row-shot">
+            <div class="agent-step-no">05</div>
+            <div class="agent-shot agent-shot-dark">
+              <div class="mk-body mk-final">
+                <div class="mk-badge">AI AGENT ACCESS</div>
+                <div class="mk-free">ҮНЭГҮЙ</div>
+                <div class="mk-deposit">Санал болгох доод цэнэглэлт <b>$300+</b></div>
+              </div>
             </div>
           </div>
-          <div class="agent-step-body">
-            <div class="agent-num">АЛХАМ 05</div>
-            <h3 class="agent-title">Агентын эрх үнэгүй нээгдэнэ</h3>
-            <p class="agent-desc">Зөв бүртгүүлсэн бол <strong>агентын Facebook группт</strong> нэгдэж, <strong>агентын эрхийг үнэгүй</strong> авна. Агентыг дагаж арилжаанд орох бол AvaTrade дансаа <strong>доод тал нь $300</strong>-оор цэнэглэхэд хамгийн сайн тохирно.</p>
-            <div class="mt-3 flex flex-wrap gap-2"><a class="agent-contact" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/1815030306707081">👥 Агентын группт нэгдэх</a></div>
-            <div class="agent-tip">Эрсдэлээ тооцож, алдахад бэлэн мөнгөөрөө л арилжаа хийнэ үү.</div>
+          <div class="agent-row-body">
+            <div class="agent-num">АЛХАМ 05 • ЭРХ НЭЭГДЭНЭ</div>
+            <h3 class="agent-h">Агентын группт нэгдэж, эрхээ үнэгүй авах</h3>
+            <ol class="agent-sub">
+              <li><b>"Зөв бүртгэгдсэн"</b> гэсэн хариу ирмэгц доорх <b>"Агентын группт нэгдэх"</b> товч дээр дарна.</li>
+              <li>Facebook группийн <b>"Join group" (Группт нэгдэх)</b> товчийг дарна. Асуулт гарвал хариулна.</li>
+              <li>Таны <b>199$ хүртэл үнэтэй AI агентын эрх үнэгүй</b> нээгдэнэ. Цаашдын заавар, мэдээллийг группээс авна.</li>
+              <li><b>Агентыг дагаж арилжаа хийх бол:</b> AvaTrade-ийн "My Account" → <b>Deposit</b> хэсгээс дансаа цэнэглэнэ. <b>Доод тал нь $300</b> байхад агент хамгийн сайн тохирно.</li>
+            </ol>
+            <div class="mt-4 flex flex-wrap gap-2"><a class="agent-contact" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/1815030306707081">👥 Агентын группт нэгдэх</a></div>
+            <div class="agent-tip">Зөвхөн алдахад бэлэн мөнгөөрөө арилжаа хийнэ үү. Эхлээд бага дүнгээр туршаад, ойлгосныхоо дараа нэмэх нь зөв.</div>
           </div>
         </li>
       </ol>
+
+      <!-- FAQ -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <details class="agent-faq"><summary>Агентын эрх үнэхээр үнэгүй юу?</summary><p>Тийм. Манай линкээр зөв бүртгүүлсэн бол 199$ хүртэл үнэтэй агентын эрхийг үнэгүй олгоно. Харин арилжаанд оруулах мөнгө (депозит) таных хэвээр, таны AvaTrade дансанд байна.</p></details>
+        <details class="agent-faq"><summary>Би өмнө нь AvaTrade-д линкгүйгээр бүртгүүлчихсэн.</summary><p>Ийм тохиолдолд шууд AvaTradeMN пэйж рүү бичиж зөвлөгөө аваарай. Шинээр данс нээхээс өмнө асуух нь дээр.</p></details>
+        <details class="agent-faq"><summary>Баримт баталгаажихгүй байна.</summary><p>Зураг тод, 4 булан бүтэн харагдаж байгаа эсэх, хаягийн баримт сүүлийн 3 сарынх, дээр нь таны нэр бичигдсэн эсэхийг шалгаад дахин оруулна уу.</p></details>
+        <details class="agent-faq"><summary>MT5 дансны дугаараа олохгүй байна.</summary><p>AvaTrade-ээс ирсэн "Welcome / Account details" и-мэйл эсвэл AvaTrade-ийн "My Account" хэсгээс харна. Олохгүй бол AvaTradeMN пэйж рүү бичээрэй.</p></details>
+      </div>
 
       <p class="mt-8 text-[11px] text-[#111216]/50 leading-relaxed max-w-4xl">
         Анхааруулга: CFD ба валютын арилжаа өндөр эрсдэлтэй бөгөөд хөрөнгөө бүхэлд нь алдах магадлалтай. AI агент ирээдүйн ашгийг баталгаажуулахгүй. Зураг дээрх дугаар, и-мэйл нь жишээ.
@@ -1160,6 +1280,13 @@
   </section>
 
   <script>
+    // Copy the step-4 message template
+    function copyAgentTemplate(btn) {
+      var txt = document.getElementById('agentMsgTemplate').textContent;
+      var done = function () { btn.textContent = '✓ Хуулагдлаа'; setTimeout(function () { btn.textContent = '📋 Хуулах'; }, 1800); };
+      var fallback = function () { var t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, fallback); } else { fallback(); }
+    }
     // ===== AGENT GUIDE: contact links for step 4 — fill in real links =====
     const AGENT_CONTACTS = [
       { label: 'AvaTradeMN пэйж рүү илгээх', url: 'https://www.facebook.com/AvaTradeMN' },
